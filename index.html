@@ -1,0 +1,3686 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>واکی تاکی فان تایم</title>
+<meta name="description" content="واکی‌تاکی گروهی پاستلی و بامزه؛ پیام صوتی کم‌حجم، عکس‌های فشرده و حذف خودکار پیام‌های رسانه‌ای">
+<meta name="theme-color" content="#FB7185">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="واکی تاکی">
+<style>
+@font-face{
+  font-family:'Vazirmatn';
+  src:url('./assets/fonts/Vazirmatn-wght.woff2') format('woff2-variations'),
+      url('./assets/fonts/Vazirmatn-wght.woff2') format('woff2');
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+:root{
+  --font:'Vazirmatn','SF Arabic',-apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,sans-serif;
+  --canvas:#FFFDF9;
+  --backdrop-base:#FBF7FF;
+  --blob-a:rgba(54,211,153,.30);
+  --blob-b:rgba(167,139,250,.34);
+  --blob-c:rgba(252,211,77,.38);
+  --blob-d:rgba(251,113,133,.30);
+  --ink:#3D3557;
+  --ink-soft:#6E6790;
+  --muted:#948DB0;
+  --card:#FFFFFF;
+  --card-2:#FFF9F2;
+  --line:#F1E9DF;
+  --line-strong:#E7DCCB;
+  --mint:#36D399; --mint-soft:#D1FAE5; --mint-line:#A9EBD3; --mint-ink:#0E7A58;
+  --yellow:#FCD34D; --yellow-soft:#FEF3C7; --yellow-line:#F6DE9A; --yellow-ink:#8A5A00;
+  --lav:#A78BFA; --lav-soft:#EDE9FE; --lav-line:#DDD3FC; --lav-ink:#5B3FB5;
+  --coral:#FB7185; --coral-soft:#FFE4E6; --coral-line:#FBC6CE; --coral-ink:#B4243E;
+  --bar-bg:linear-gradient(135deg,#F3EEFF 0%,#FBF1FF 55%,#FFF3F6 100%);
+  --bar-line:#E6DBFB;
+  --shadow:0 18px 40px -18px rgba(96,74,140,.35);
+  --ring:rgba(251,113,133,.5);
+  --overlay-bg:rgba(61,53,87,.42);
+  --phone-ring:rgba(255,255,255,.62);
+  --toast-bg:#3D3557; --toast-ink:#FFFFFF;
+}
+:root[data-theme="dark"]{
+  --canvas:#1E1A2E;
+  --backdrop-base:#151228;
+  --blob-a:rgba(54,211,153,.16);
+  --blob-b:rgba(167,139,250,.22);
+  --blob-c:rgba(252,211,77,.14);
+  --blob-d:rgba(251,113,133,.16);
+  --ink:#F7F3FF;
+  --ink-soft:#C9C1E6;
+  --muted:#9C94BE;
+  --card:#2A2440;
+  --card-2:#332C4D;
+  --line:#3D3560;
+  --line-strong:#4A4072;
+  --mint-soft:#21453C; --mint-line:#2F6155; --mint-ink:#8DF0C8;
+  --yellow-soft:#4A3F2A; --yellow-line:#66573A; --yellow-ink:#FFE39A;
+  --lav-soft:#38305E; --lav-line:#4E4480; --lav-ink:#D3C6FF;
+  --coral-soft:#4C2C3C; --coral-line:#6B3C50; --coral-ink:#FFB3C0;
+  --bar-bg:linear-gradient(135deg,#2E2750 0%,#332B57 60%,#3B2A48 100%);
+  --bar-line:#4A4078;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.65);
+  --ring:rgba(251,113,133,.45);
+  --overlay-bg:rgba(10,8,22,.6);
+  --phone-ring:rgba(255,255,255,.08);
+  --toast-bg:#F7F3FF; --toast-ink:#2A2440;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  direction:rtl;
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--backdrop-base);
+  background-image:
+    radial-gradient(460px 460px at 10% 16%,var(--blob-a) 0%,transparent 70%),
+    radial-gradient(560px 560px at 90% 80%,var(--blob-b) 0%,transparent 72%),
+    radial-gradient(400px 400px at 82% 10%,var(--blob-c) 0%,transparent 70%),
+    radial-gradient(360px 360px at 18% 90%,var(--blob-d) 0%,transparent 70%);
+  background-attachment:fixed;
+  min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;
+  transition:background-color .3s ease;
+}
+button{font-family:inherit;color:inherit;cursor:pointer}
+input{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+[hidden]{display:none !important}
+::selection{background:var(--lav-soft)}
+
+/* ============ Phone shell ============ */
+.phone{
+  position:relative;
+  width:100%;max-width:430px;
+  height:min(872px,calc(100dvh - 28px));
+  background:var(--canvas);
+  border-radius:38px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  box-shadow:0 40px 80px -34px rgba(80,60,130,.5),0 0 0 1px var(--phone-ring) inset,0 0 0 7px rgba(255,255,255,.55),0 0 0 8px rgba(120,100,160,.12);
+  isolation:isolate;
+}
+:root[data-theme="dark"] .phone{box-shadow:0 40px 80px -34px rgba(0,0,0,.8),0 0 0 1px var(--phone-ring) inset,0 0 0 7px rgba(255,255,255,.05),0 0 0 8px rgba(0,0,0,.4)}
+
+@media (max-width:560px){
+  body{padding:0;background-image:none;background-color:var(--canvas);background-attachment:scroll}
+  .phone{max-width:none;height:100dvh;border-radius:0;box-shadow:none}
+}
+
+/* ============ App bar ============ */
+.app-bar{padding:12px 10px 4px;padding-top:calc(12px + env(safe-area-inset-top));position:relative;z-index:6}
+.bar-card{
+  display:flex;align-items:center;gap:7px;
+  background:var(--bar-bg);
+  border:2px solid var(--bar-line);
+  border-radius:24px;
+  padding:7px 9px 7px 11px;
+  box-shadow:0 10px 22px -14px rgba(96,74,140,.45);
+}
+.brand{
+  display:flex;align-items:center;gap:8px;flex:1;min-width:0;
+  background:none;border:0;padding:0;text-align:right;
+}
+.brand-badge{
+  flex:0 0 auto;width:38px;height:38px;border-radius:14px;
+  background:var(--mint-soft);
+  border:2px solid var(--mint-line);
+  display:grid;place-items:center;
+  box-shadow:0 4px 0 -1px rgba(54,211,153,.25);
+}
+.brand-badge svg{display:block}
+.brand-badge .ant-wobble{animation:antWobble 3.4s ease-in-out infinite;transform-origin:21px 14px}
+@keyframes antWobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(8deg)}}
+.brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.brand-text strong{
+  font-size:15.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand-text small{
+  display:flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:600;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--mint);flex:0 0 auto;
+  box-shadow:0 0 0 0 rgba(54,211,153,.5);animation:livePulse 2.2s ease-out infinite;
+}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(54,211,153,.55)}70%{box-shadow:0 0 0 7px rgba(54,211,153,0)}100%{box-shadow:0 0 0 0 rgba(54,211,153,0)}}
+
+.member-stack{display:flex;align-items:center;flex-direction:row-reverse;padding:0;border:0;background:none;flex:0 0 auto}
+.member-stack .stack-av{
+  width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid var(--card);
+  box-shadow:0 3px 7px -3px rgba(80,60,130,.35);background:var(--lav-soft);
+  margin-inline-start:0;
+}
+.member-stack .stack-av + .stack-av{margin-inline-start:-9px}
+.member-stack .stack-av .av-svg-wrap{width:100% !important;height:100% !important}
+.member-stack .stack-av svg{width:100%;height:100%;display:block}
+
+.icon-btn{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+  background:var(--card);border:2px solid var(--line);
+  display:grid;place-items:center;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s;
+  color:var(--ink-soft);
+}
+.icon-btn:active{transform:scale(.88)}
+.icon-btn[aria-pressed="true"]{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-ink)}
+.me-avatar{
+  flex:0 0 auto;width:38px;height:38px;border-radius:50%;overflow:hidden;padding:0;border:2.5px solid var(--lav);
+  background:var(--lav-soft);box-shadow:0 4px 10px -4px rgba(96,74,140,.4);
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+}
+.me-avatar:active{transform:scale(.9)}
+.me-avatar .av-svg-wrap,.me-avatar img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.me-avatar svg{width:100%;height:100%;display:block}
+
+/* ============ Feed ============ */
+.stage{position:relative;flex:1;min-height:0;display:flex}
+.feed{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding:12px 12px 14px;
+  display:flex;flex-direction:column;gap:15px;
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+  background-image:radial-gradient(rgba(167,139,250,.16) 1.4px,transparent 1.4px);
+  background-size:22px 22px;
+}
+:root[data-theme="dark"] .feed{background-image:radial-gradient(rgba(167,139,250,.14) 1.4px,transparent 1.4px)}
+
+.feed-loading{
+  margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px;
+  color:var(--ink-soft);font-weight:700;font-size:14px;
+}
+.feed-loading .spin{font-size:34px;animation:antWobble 1s ease-in-out infinite}
+
+.demo-chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;padding:0 2px 2px}
+.chip-btn{
+  border:2px dashed var(--lav-line);background:var(--card);color:var(--lav-ink);
+  font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 11px;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.chip-btn:hover{background:var(--lav-soft)}
+.chip-btn:active{transform:scale(.93)}
+
+.msg{display:flex;gap:8px;align-items:flex-end;animation:popIn .42s cubic-bezier(.34,1.56,.64,1) both}
+.msg.other{flex-direction:row}
+.msg.self{flex-direction:row-reverse}
+@keyframes popIn{0%{opacity:0;transform:translateY(14px) scale(.9)}100%{opacity:1;transform:none}}
+.msg-avatar{
+  flex:0 0 auto;width:40px;height:40px;border-radius:50%;overflow:hidden;
+  border:2.5px solid var(--card);box-shadow:0 5px 12px -6px rgba(96,74,140,.45);background:var(--lav-soft);
+}
+.msg-avatar .av-svg-wrap,.msg-avatar img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.msg-avatar svg{width:100%;height:100%;display:block}
+.msg-body{
+  position:relative;max-width:79%;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+}
+.msg.self .msg-body{align-items:flex-end}
+.msg-head{display:flex;align-items:center;gap:6px;margin-inline:7px;line-height:1.3}
+.msg-name{font-size:11.5px;font-weight:800;color:var(--ink-soft)}
+.msg-time{font-size:10px;font-weight:600;color:var(--muted)}
+
+.tone-lav{--b:var(--lav-soft);--bl:var(--lav-line);--wave:#8B6FE8}
+.tone-yellow{--b:var(--yellow-soft);--bl:var(--yellow-line);--wave:#D9991E}
+.tone-mint{--b:var(--mint-soft);--bl:var(--mint-line);--wave:#2BAF88}
+.tone-coral{--b:var(--coral-soft);--bl:var(--coral-line);--wave:#F0647B}
+
+.bubble{
+  position:relative;
+  background:var(--b);border:2px solid var(--bl);
+  border-radius:22px;border-top-right-radius:8px;
+  padding:8px 14px 9px;
+  font-size:14.5px;line-height:1.8;
+  box-shadow:0 7px 16px -12px rgba(80,60,130,.4),0 2px 0 -1px rgba(255,255,255,.35) inset;
+  word-break:break-word;overflow-wrap:anywhere;
+}
+.msg.self .bubble{border-top-right-radius:22px;border-top-left-radius:8px}
+.msg.other .bubble{border-top-right-radius:8px}
+.bubble .msg-text{margin:0}
+.bubble.sticker{font-size:34px;line-height:1.2;padding:6px 12px}
+
+/* reactions */
+.reactions{display:flex;flex-wrap:wrap;gap:5px;margin-top:0;position:relative;z-index:2;padding-inline:0}
+.reaction-chip{
+  display:inline-flex;align-items:center;gap:3px;
+  border:1.8px solid var(--line);background:var(--card);
+  border-radius:999px;padding:2px 8px 2px 8px;font-size:12.5px;font-weight:700;line-height:1.5;
+  box-shadow:0 4px 9px -5px rgba(80,60,130,.4);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),background .2s,border-color .2s;
+}
+.reaction-chip:active{transform:scale(.88)}
+.reaction-chip.mine{background:var(--lav-soft);border-color:var(--lav);}
+.reaction-chip .rc-count{font-size:11px;color:var(--ink-soft);font-weight:800}
+.reaction-chip.mine .rc-count{color:var(--lav-ink)}
+
+.msg-foot{display:flex;align-items:center;gap:6px;padding-inline:4px}
+.react-add{
+  border:1.8px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;height:24px;padding:0 7px;font-size:11px;font-weight:700;
+  display:inline-flex;align-items:center;gap:1px;opacity:.72;
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1),opacity .2s,background .2s;
+}
+.react-add:hover{opacity:1;background:var(--lav-soft)}
+.react-add:active{transform:scale(.9)}
+.react-add .plus{font-size:13px;line-height:1}
+
+.react-bar{
+  display:flex;flex-wrap:wrap;gap:4px;align-items:center;
+  background:var(--card);border:2px solid var(--line);border-radius:18px;
+  padding:6px 8px;box-shadow:var(--shadow);
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both;
+  max-width:250px;
+}
+.react-opt{
+  border:0;background:transparent;border-radius:12px;font-size:19px;line-height:1;
+  padding:4px 4px;transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s;
+}
+.react-opt:hover{background:var(--lav-soft);transform:scale(1.15)}
+.react-opt:active{transform:scale(.88)}
+.react-more{
+  border:0;background:var(--lav-soft);color:var(--lav-ink);font-size:11px;font-weight:800;
+  border-radius:999px;padding:4px 9px;
+}
+
+/* voice */
+.voice-bubble{display:flex;align-items:center;gap:9px;padding:8px 10px 8px 12px;min-width:200px}
+.play-btn{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--bl);background:var(--card);color:var(--ink);
+  display:grid;place-items:center;
+  box-shadow:0 4px 0 -1px rgba(80,60,130,.12);
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.play-btn:active{transform:scale(.88)}
+.voice-bubble.playing .play-btn{background:var(--wave);border-color:transparent;color:#fff;animation:playPulse 1.1s ease-in-out infinite}
+@keyframes playPulse{0%,100%{box-shadow:0 0 0 0 var(--ring)}55%{box-shadow:0 0 0 7px rgba(251,113,133,0)}}
+.waveform{display:flex;align-items:center;gap:2.5px;height:30px;flex:1;direction:ltr;justify-content:center}
+.waveform .bar{
+  width:3px;border-radius:99px;background:var(--wave);opacity:.62;
+  height:var(--h,40%);
+  transform-origin:center;
+  transition:opacity .2s;
+}
+.voice-bubble.playing .bar{
+  opacity:1;
+  animation:eqBar .62s ease-in-out infinite alternate;
+  animation-delay:calc(var(--i) * -0.085s);
+}
+@keyframes eqBar{0%{transform:scaleY(.4)}100%{transform:scaleY(1.18)}}
+.voice-dur{font-size:12px;font-weight:800;color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:0 0 auto;direction:ltr}
+
+.badges{display:flex;flex-wrap:wrap;gap:5px;padding-inline:2px;max-width:250px}
+.badge{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:700;line-height:1.7;
+  padding:1px 8px;border-radius:999px;
+  background:var(--card);border:1.5px solid var(--line);color:var(--ink-soft);
+}
+.badge-compress{background:var(--yellow-soft);border-color:var(--yellow-line);color:var(--yellow-ink)}
+.badge-voice{background:var(--mint-soft);border-color:var(--mint-line);color:var(--mint-ink);direction:ltr}
+.badge-expiry{background:var(--lav-soft);border-color:var(--lav-line);color:var(--lav-ink)}
+
+/* photo */
+.photo-frame{
+  background:var(--coral-soft);border:2.5px solid var(--coral-line);
+  border-radius:20px;padding:5px;display:flex;flex-direction:column;gap:6px;
+  box-shadow:0 10px 20px -14px rgba(80,60,130,.45);
+}
+.photo-open{
+  display:block;border:0;padding:0;margin:0;background:var(--lav-soft);border-radius:14px;overflow:hidden;line-height:0;
+  transition:transform .2s;
+}
+.photo-open:active{transform:scale(.98)}
+.photo-open img{display:block;width:228px;max-width:100%;height:auto;min-height:120px;object-fit:cover;border-radius:12px}
+.photo-frame .badges{padding:0 2px 2px}
+
+/* floating bits inside stage */
+.live-pill{
+  position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--coral);color:#fff;font-size:12px;font-weight:800;
+  border-radius:999px;padding:5px 14px;box-shadow:0 10px 22px -10px rgba(251,113,133,.8);
+  z-index:8;pointer-events:none;white-space:nowrap;
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+.live-pill .rec-dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:recBlink .8s ease-in-out infinite}
+@keyframes recBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.live-pill .live-time{direction:ltr;font-variant-numeric:tabular-nums}
+
+.toast{
+  position:absolute;left:50%;bottom:16px;transform:translate(-50%,14px);
+  background:var(--toast-bg);color:var(--toast-ink);
+  font-size:12.5px;font-weight:700;
+  padding:8px 16px;border-radius:999px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.34,1.56,.64,1);
+  z-index:9;max-width:90%;text-align:center;line-height:1.7;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+body.has-live .toast{bottom:48px}
+
+.float-emoji{
+  position:absolute;z-index:70;font-size:24px;line-height:1;pointer-events:none;
+  animation:floatUp 1.1s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes floatUp{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}
+  22%{opacity:1;transform:translate(-50%,-90%) scale(1.3) rotate(6deg)}
+  100%{opacity:0;transform:translate(-50%,-260%) scale(1) rotate(-4deg)}
+}
+
+/* ============ Composer ============ */
+.composer{
+  position:relative;z-index:10;
+  padding:4px 10px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(255,253,249,0) 0%,var(--canvas) 26%);
+}
+:root[data-theme="dark"] .composer{background:linear-gradient(180deg,rgba(30,26,46,0) 0%,var(--canvas) 26%)}
+
+.emoji-pop{
+  position:absolute;left:10px;right:10px;bottom:calc(100% - 4px);
+  display:grid;grid-template-columns:repeat(8,1fr);gap:2px;
+  background:var(--card);border:2px solid var(--line);border-radius:22px;
+  padding:9px 10px;box-shadow:var(--shadow);z-index:40;
+  max-height:200px;overflow-y:auto;
+  animation:popIn .28s cubic-bezier(.34,1.56,.64,1) both;
+}
+.emoji-pop button{
+  border:0;background:transparent;font-size:20px;line-height:1;padding:6px 2px;border-radius:12px;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .15s;
+}
+.emoji-pop button:hover{background:var(--lav-soft);transform:scale(1.2)}
+
+.text-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.round-btn{
+  flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;border:2px solid var(--line);background:var(--card);
+  font-size:19px;transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.round-btn:active{transform:scale(.88)}
+.round-btn.soft-yellow{background:var(--yellow-soft);border-color:var(--yellow-line)}
+.round-btn.soft-lav{background:var(--lav-soft);border-color:var(--lav-line)}
+.text-input{
+  flex:1;min-width:0;height:42px;border-radius:999px;
+  border:2px solid var(--line-strong);background:var(--card);
+  padding:0 15px;font-size:14px;font-weight:500;
+  transition:border-color .2s,box-shadow .2s;
+}
+.text-input::placeholder{color:var(--muted);font-weight:500}
+.text-input:focus{outline:none;border-color:var(--lav);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.send-btn{
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;
+  background:linear-gradient(180deg,#FF8FA3,#FB7185);color:#fff;
+  display:grid;place-items:center;
+  box-shadow:0 5px 0 -1px #DE5D73,0 10px 18px -8px rgba(251,113,133,.55);
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),box-shadow .15s;
+}
+.send-btn:active{transform:translateY(3px);box-shadow:0 2px 0 -1px #DE5D73}
+.send-btn svg{transform:scaleX(-1)}
+
+.dock{display:grid;grid-template-columns:64px 1fr 64px;align-items:end;gap:6px}
+.dock-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:58px;height:56px;border-radius:19px;
+  background:var(--lav-soft);border:2px solid var(--lav-line);color:var(--lav-ink);
+  font-size:10.5px;font-weight:800;line-height:1.2;justify-self:center;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s;
+}
+.dock-btn:active{transform:scale(.9)}
+.dock-btn svg{width:21px;height:21px}
+.dock-btn.is-muted{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-ink)}
+.dock-btn.photo-dock{background:var(--mint-soft);border-color:var(--mint-line);color:var(--mint-ink)}
+
+.ptt-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.ptt-zone{position:relative;width:118px;height:106px;display:grid;place-items:center}
+.ptt-rings{position:absolute;inset:0;pointer-events:none}
+.ptt-rings i{
+  position:absolute;left:50%;top:56%;width:88px;height:88px;margin:-44px 0 0 -44px;
+  border-radius:50%;border:3.5px solid var(--ring);
+  opacity:0;transform:scale(.5);
+}
+.ptt-zone.active .ptt-rings i{animation:pttRing 1.35s cubic-bezier(.2,.7,.4,1) infinite}
+.ptt-zone.active .ptt-rings i:nth-child(2){animation-delay:.42s}
+.ptt-zone.active .ptt-rings i:nth-child(3){animation-delay:.84s}
+@keyframes pttRing{
+  0%{opacity:.95;transform:scale(.62)}
+  100%{opacity:0;transform:scale(1.85)}
+}
+.ptt-btn{
+  position:relative;width:86px;height:82px;border-radius:27px;border:3px solid #E9596F;
+  background:linear-gradient(180deg,#FF93A5 0%,#FB7185 100%);
+  box-shadow:0 8px 0 #DC5169,0 16px 24px -10px rgba(251,113,133,.6);
+  display:grid;place-items:center;
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  transition:transform .12s ease,box-shadow .12s ease;
+  margin-top:12px;
+}
+.ptt-btn:active,.ptt-zone.active .ptt-btn{
+  transform:translateY(5px) scale(.97);
+  box-shadow:0 3px 0 #DC5169,0 10px 16px -10px rgba(251,113,133,.6);
+}
+.ptt-antenna{
+  position:absolute;top:-24px;right:15px;width:11px;height:34px;border-radius:6px;
+  background:#8B7CF6;border:2.5px solid #6C5BD4;border-bottom:0;
+  transform-origin:50% 100%;transform:rotate(16deg);
+}
+.ptt-antenna::after{
+  content:'';position:absolute;top:-9px;left:50%;width:17px;height:17px;margin-left:-8.5px;border-radius:50%;
+  background:#FCD34D;border:2.5px solid #E9B93A;
+}
+.ptt-zone.active .ptt-antenna{animation:antShake .5s ease-in-out infinite}
+@keyframes antShake{0%,100%{transform:rotate(8deg)}50%{transform:rotate(24deg)}}
+.ptt-screen{
+  width:52px;height:48px;border-radius:17px;
+  background:var(--yellow-soft);border:2.5px solid #F2C94C;color:#FB7185;
+  display:grid;place-items:center;
+  box-shadow:0 3px 0 rgba(242,201,76,.4) inset;
+}
+:root[data-theme="dark"] .ptt-screen{background:#FEF3C7;border-color:#F2C94C}
+.ptt-zone.active .ptt-screen{background:#FFF7D6;animation:screenGlow .8s ease-in-out infinite alternate}
+@keyframes screenGlow{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+.ptt-label{
+  font-size:12.5px;font-weight:800;color:var(--ink);
+  text-align:center;min-height:19px;line-height:1.5;
+  padding:0 2px;
+}
+.ptt-zone.active + .ptt-label{color:var(--coral-ink)}
+
+/* ============ Overlays & sheets ============ */
+.overlay{
+  position:absolute;inset:0;z-index:50;
+  background:var(--overlay-bg);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:fadeIn .22s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%;max-height:90%;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--card);
+  border-radius:30px 30px 0 0;
+  padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+  box-shadow:0 -20px 50px -22px rgba(60,40,110,.45);
+  animation:sheetUp .38s cubic-bezier(.2,.9,.3,1.12) both;
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-grip{width:46px;height:5px;border-radius:99px;background:var(--line-strong);margin:2px auto 12px}
+.sheet-close{
+  position:absolute;top:14px;left:14px;width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--line);background:var(--card-2);font-size:19px;line-height:1;color:var(--ink-soft);
+  display:grid;place-items:center;
+}
+.sheet{position:relative}
+.sheet h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.2px}
+.sheet-sub{margin:3px 0 12px;font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.7}
+
+.sheet-head{display:flex;align-items:center;gap:11px;margin-bottom:12px;padding-inline-start:2px}
+.sheet-icon{
+  width:48px;height:48px;border-radius:17px;background:var(--mint-soft);border:2px solid var(--mint-line);
+  display:grid;place-items:center;font-size:24px;flex:0 0 auto;
+}
+.sheet-head .sheet-sub{margin:0}
+
+.panel{
+  background:var(--card-2);border:2px solid var(--line);border-radius:22px;
+  padding:11px 12px;margin-bottom:10px;
+}
+.panel-title{font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.panel-hint{margin:6px 2px 0;font-size:11px;color:var(--muted);line-height:1.8;font-weight:500}
+.panel-hint b{color:var(--lav-ink);letter-spacing:1px}
+
+.member-list{display:flex;flex-direction:column;gap:8px}
+.member-row{display:flex;align-items:center;gap:9px}
+.member-row .m-av{position:relative;width:36px;height:36px;border-radius:50%;overflow:hidden;border:2px solid var(--card);background:var(--lav-soft);flex:0 0 auto}
+.member-row .m-av .av-svg-wrap,.member-row .m-av img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.member-row .m-av svg{width:100%;height:100%;display:block}
+.member-row .m-dot{
+  position:absolute;bottom:-1px;left:-1px;width:11px;height:11px;border-radius:50%;
+  background:var(--muted);border:2px solid var(--card);
+}
+.member-row .m-dot.on{background:var(--mint)}
+.member-row .m-info{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.5}
+.member-row .m-name{font-size:13.5px;font-weight:700}
+.member-row .m-role{font-size:11px;color:var(--muted);font-weight:600}
+.member-row .m-tag{font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--lav-soft);color:var(--lav-ink)}
+.member-row .m-tag.owner{background:var(--yellow-soft);color:var(--yellow-ink)}
+
+.invite-row{display:flex;gap:6px}
+.invite-input{
+  flex:1;min-width:0;height:40px;border-radius:14px;border:2px solid var(--line);
+  background:var(--card);padding:0 10px;font-size:11.5px;font-weight:600;color:var(--ink-soft);
+  text-align:left;letter-spacing:.2px;
+}
+.btn-primary{
+  flex:0 0 auto;height:40px;border-radius:14px;border:0;padding:0 14px;
+  background:linear-gradient(180deg,#FF8FA3,#FB7185);color:#fff;font-size:12.5px;font-weight:800;
+  box-shadow:0 4px 0 -1px #DE5D73;transition:transform .15s;
+}
+.btn-primary:active{transform:translateY(2px)}
+
+.switch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;margin-top:10px;
+}
+.switch-row > span:first-child{display:flex;flex-direction:column;gap:1px}
+.switch-row b{font-size:13px;font-weight:700}
+.switch-row small{font-size:10.5px;color:var(--muted);font-weight:500;line-height:1.6}
+.switch-input{position:absolute;opacity:0;width:0;height:0}
+.switch-track{
+  flex:0 0 auto;width:46px;height:27px;border-radius:99px;background:var(--line);border:2px solid var(--line-strong);
+  position:relative;transition:background .2s,border-color .2s;
+}
+.switch-thumb{
+  position:absolute;top:2px;right:2px;width:19px;height:19px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 5px rgba(60,40,110,.3);transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.switch-input:checked + .switch-track{background:var(--mint);border-color:var(--mint)}
+.switch-input:checked + .switch-track .switch-thumb{transform:translateX(-19px)}
+.switch-input:focus-visible + .switch-track{outline:3px solid var(--lav);outline-offset:2px}
+
+.pin-input{
+  width:100%;margin-top:9px;height:40px;border-radius:14px;border:2px solid var(--line);
+  background:var(--card);padding:0 12px;font-size:13px;font-weight:700;letter-spacing:3px;
+  transition:opacity .2s;
+}
+.pin-input:disabled{opacity:.45}
+
+.panel-locked{padding:0;overflow:hidden;background:var(--card-2)}
+.locked-row{display:flex;align-items:center;gap:10px;padding:11px 12px;opacity:.78;cursor:not-allowed;user-select:none}
+.locked-ico{width:34px;height:34px;border-radius:12px;background:var(--line);display:grid;place-items:center;font-size:16px;flex:0 0 auto}
+.locked-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.locked-text b{font-size:13px;font-weight:700}
+.locked-text small{font-size:10.5px;color:var(--muted);font-weight:600}
+.soon-badge{
+  font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px;
+  background:var(--line);color:var(--ink-soft);border:1.5px dashed var(--line-strong);white-space:nowrap;
+}
+
+.credit-card{
+  display:flex;align-items:center;gap:11px;margin-top:4px;padding:11px 13px;
+  border-radius:22px;border:2px solid var(--bar-line);
+  background:var(--bar-bg);
+  position:relative;overflow:hidden;
+}
+.credit-card::after{
+  content:'';position:absolute;left:-20px;top:-30px;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(252,211,77,.5),transparent 70%);pointer-events:none;
+}
+.credit-logo{
+  flex:0 0 auto;width:40px;height:40px;border-radius:14px;background:var(--card);border:2px solid var(--line);
+  display:grid;place-items:center;
+}
+.credit-text{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.65}
+.credit-text b{font-size:13px;font-weight:800}
+.credit-text span{font-size:10.5px;color:var(--ink-soft);font-weight:600}
+.credit-text .credit-line{
+  margin-top:3px;font-size:11.5px;font-weight:800;color:var(--lav-ink);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.credit-text .credit-line::before{content:'';width:14px;height:2px;border-radius:2px;background:var(--coral)}
+
+/* profile sheet */
+.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.profile-big{
+  width:88px;height:88px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  border:4px solid var(--lav);background:var(--lav-soft);
+  box-shadow:0 10px 22px -12px rgba(96,74,140,.5);
+}
+.profile-big .av-svg-wrap,.profile-big img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.profile-big svg{width:100%;height:100%;display:block}
+.profile-actions{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.btn-upload{
+  border:0;border-radius:16px;padding:9px 13px;font-size:12.5px;font-weight:800;color:#fff;
+  background:linear-gradient(180deg,#B79EFC,#9B7BF7);
+  box-shadow:0 4px 0 -1px #7E61D8;transition:transform .15s;width:fit-content;max-width:100%;
+}
+.btn-upload:active{transform:translateY(2px)}
+.field-label{display:block;font-size:11px;font-weight:800;color:var(--ink-soft);margin:0 4px 5px}
+.text-input.wide{width:100%;border-radius:16px;height:42px;margin-bottom:12px}
+.avatar-title{margin:4px 2px 8px;font-size:12.5px;color:var(--ink)}
+.avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avatar-pick{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;
+  background:var(--card-2);border:2.5px solid var(--line);border-radius:20px;
+  padding:7px 4px 6px;transition:transform .18s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s;
+}
+.avatar-pick:hover{transform:translateY(-2px)}
+.avatar-pick:active{transform:scale(.94)}
+.avatar-pick.active{border-color:var(--lav);background:var(--lav-soft);box-shadow:0 0 0 4px rgba(167,139,250,.18)}
+.avatar-pick-art{width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:block}
+.avatar-pick-art svg{width:100%;height:100%;display:block}
+.avatar-pick-name{font-size:9.5px;font-weight:700;color:var(--ink-soft);text-align:center;line-height:1.5;min-height:26px;display:flex;align-items:center}
+.avatar-check{
+  position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;
+  background:var(--lav);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 3px 8px rgba(96,74,140,.4);
+}
+
+/* lightbox */
+.lightbox{background:rgba(26,18,46,.86);align-items:center;padding:16px;z-index:60;flex-direction:column;gap:12px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:62%;border-radius:20px;border:4px solid #fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);display:block}
+.lightbox .lb-info{color:#fff;font-size:12px;font-weight:700;text-align:center;display:flex;flex-direction:column;gap:5px;line-height:1.8}
+.lightbox .lb-info span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;display:inline-block;margin:0 auto}
+.lightbox .lb-close{
+  position:absolute;top:calc(14px + env(safe-area-inset-top));left:14px;width:36px;height:36px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.92);color:#3D3557;font-size:20px;display:grid;place-items:center;
+}
+
+/* ============ v2: gate / pending / admin ============ */
+.phone.is-gated > .app-bar,
+.phone.is-gated > .stage,
+.phone.is-gated > .composer{display:none}
+
+.gate-screen,.pending-screen{
+  position:absolute;inset:0;z-index:45;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--canvas);
+  background-image:
+    radial-gradient(220px 220px at 12% 8%,var(--blob-a) 0%,transparent 70%),
+    radial-gradient(260px 260px at 92% 18%,var(--blob-b) 0%,transparent 72%),
+    radial-gradient(240px 240px at 85% 92%,var(--blob-c) 0%,transparent 70%),
+    radial-gradient(200px 200px at 10% 88%,var(--blob-d) 0%,transparent 70%);
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+  scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+}
+.gate-view{width:100%;max-width:400px;margin:0 auto;animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both}
+.gate-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:4px 4px 9px}
+.gate-badge{
+  width:60px;height:60px;border-radius:21px;display:grid;place-items:center;font-size:30px;
+  background:var(--mint-soft);border:2.5px solid var(--mint-line);
+  box-shadow:0 8px 0 -3px rgba(54,211,153,.25),0 14px 26px -14px rgba(80,60,130,.4);
+}
+.gate-badge-lav{background:var(--lav-soft);border-color:var(--lav-line);box-shadow:0 8px 0 -3px rgba(167,139,250,.25),0 14px 26px -14px rgba(80,60,130,.4)}
+.gate-title{margin:4px 0 0;font-size:18.5px;font-weight:800;letter-spacing:-.2px;line-height:1.55}
+.gate-sub{margin:0;font-size:12px;font-weight:600;color:var(--ink-soft);line-height:1.85;max-width:340px}
+.gate-form{display:flex;flex-direction:column;gap:0;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:11px 13px 12px;box-shadow:var(--shadow)}
+.gate-label{display:block;font-size:11px;font-weight:800;color:var(--ink-soft);margin:7px 4px 4px}
+.gate-label:first-child{margin-top:0}
+.gate-form .text-input.wide{margin-bottom:1px;height:38px}
+.gate-username{direction:ltr;text-align:left;font-weight:700;letter-spacing:.2px}
+.pin-masked{direction:ltr;text-align:center;letter-spacing:7px;font-weight:800;font-size:17px}
+.pin-masked::placeholder{letter-spacing:4px;font-size:14px}
+.form-hint{margin:1px 4px 3px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.75}
+.form-error{margin:7px 2px 0;padding:6px 10px;border-radius:12px;background:var(--coral-soft);border:1.5px solid var(--coral-line);color:var(--coral-ink);font-size:11.5px;font-weight:700;line-height:1.8}
+.form-error b{font-variant-numeric:tabular-nums}
+.join-avatar-row{display:flex;align-items:center;gap:10px;margin:1px 0 7px}
+.join-preview{width:58px;height:58px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:3px solid var(--lav);background:var(--lav-soft);box-shadow:0 6px 14px -8px rgba(96,74,140,.5)}
+.join-preview .av-svg-wrap,.join-preview img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.join-preview svg{width:100%;height:100%;display:block}
+.gate-avatar-grid{grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:2px}
+.gate-avatar-grid .avatar-pick{padding:4px;border-radius:16px;border-width:2px}
+.gate-avatar-grid .avatar-pick-art{width:100%}
+.gate-avatar-grid .avatar-pick-name{display:none}
+.gate-avatar-grid .avatar-check{top:1px;left:1px;width:17px;height:17px;font-size:10px}
+.btn-block{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;
+  border-radius:16px;border:0;padding:8px 14px;font-size:13.5px;font-weight:800;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1),opacity .2s;
+  margin-top:10px;
+}
+.btn-block:active{transform:scale(.97)}
+.btn-block:disabled{opacity:.5}
+.btn-mint{background:linear-gradient(180deg,#5FE4B3,#36D399);color:#083B2B;box-shadow:0 4px 0 -1px #1FA97C}
+.btn-coral{background:linear-gradient(180deg,#FF8FA3,#FB7185);color:#fff;box-shadow:0 4px 0 -1px #DE5D73}
+.btn-soft{background:var(--card-2);border:2px solid var(--line-strong);color:var(--ink);box-shadow:none;min-height:40px;margin-top:0}
+.link-btn{
+  display:block;width:100%;background:none;border:0;padding:9px 6px 2px;
+  font-size:12px;font-weight:800;color:var(--lav-ink);text-align:center;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;
+}
+.link-btn:active{opacity:.6}
+.gate-back{margin-top:8px;color:var(--ink-soft)}
+.gate-notice{align-items:center;text-align:center;display:flex;flex-direction:column;gap:6px;margin-top:min(16vh,120px);background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px 18px 18px;box-shadow:var(--shadow)}
+.gate-notice .notice-ico{width:70px;height:70px;border-radius:24px;display:grid;place-items:center;font-size:34px;background:var(--yellow-soft);border:2.5px solid var(--yellow-line)}
+.gate-notice .notice-actions{width:100%;margin-top:8px}
+.gate-notice .btn-block{margin-top:0}
+.gate-notice .link-btn{padding-top:10px}
+
+.pending-screen{align-items:center;justify-content:center}
+.pending-card-big{width:100%;max-width:360px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px 18px 18px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;animation:popIn .4s cubic-bezier(.34,1.56,.64,1) both}
+.pending-hourglass{font-size:46px;line-height:1;animation:antWobble 1.8s ease-in-out infinite;transform-origin:center}
+.pending-me{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card-2);border:2px solid var(--line)}
+.pending-av{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2.5px solid var(--lav);background:var(--lav-soft)}
+.pending-av .av-svg-wrap,.pending-av img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.pending-av svg{width:100%;height:100%;display:block}
+.pending-me-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.5}
+.pending-me-text b{font-size:14px;font-weight:800}
+
+.m-handle{display:inline-block;font-size:10px;font-weight:700;color:var(--muted);direction:ltr;letter-spacing:.2px}
+
+.admin-entry{
+  display:flex;align-items:center;gap:10px;width:100%;margin-bottom:10px;
+  background:linear-gradient(135deg,var(--yellow-soft),var(--lav-soft));
+  border:2px solid var(--yellow-line);border-radius:22px;padding:9px 12px;text-align:right;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+}
+.admin-entry:active{transform:scale(.97)}
+.admin-entry-ico{width:38px;height:38px;border-radius:13px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.admin-entry-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.55}
+.admin-entry-text b{font-size:13.5px;font-weight:800}
+.admin-entry-text small{font-size:10.5px;font-weight:600;color:var(--ink-soft)}
+.pending-badge{
+  flex:0 0 auto;min-width:26px;height:26px;border-radius:99px;padding:0 7px;
+  background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 4px 10px -4px rgba(251,113,133,.8);
+}
+
+.admin-head{margin-bottom:9px}
+.admin-sheet .panel{padding:10px 11px;margin-bottom:8px}
+.count-pill{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--coral-soft);color:var(--coral-ink);font-size:11px;font-weight:800;border:1.5px solid var(--coral-line)}
+.empty-note{font-size:11.5px;font-weight:600;color:var(--muted);text-align:center;padding:8px 4px;line-height:1.8}
+.pending-list{display:flex;flex-direction:column;gap:7px}
+.pending-card{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  background:var(--card);border:2px solid var(--line);border-radius:18px;padding:7px 9px;
+  box-shadow:0 6px 14px -12px rgba(80,60,130,.4);
+}
+.p-av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:0 0 auto;border:2px solid var(--lav);background:var(--lav-soft)}
+.p-av.small{width:32px;height:32px;border-width:2px}
+.p-av .av-svg-wrap,.p-av img{width:100% !important;height:100% !important;display:block;object-fit:cover}
+.p-av svg{width:100%;height:100%;display:block}
+.p-info{flex:1;min-width:85px;display:flex;flex-direction:column;line-height:1.5}
+.p-name{font-size:12.5px;font-weight:800}
+.p-time{font-size:10px;font-weight:600;color:var(--muted)}
+.p-actions{display:flex;gap:5px;flex:0 0 auto}
+.mini-btn{
+  border-radius:11px;border:1.5px solid var(--line-strong);background:var(--card-2);
+  font-size:10.5px;font-weight:800;padding:5px 8px;line-height:1.6;white-space:nowrap;
+  transition:transform .15s cubic-bezier(.34,1.56,.64,1);
+}
+.mini-btn:active{transform:scale(.93)}
+.btn-approve{background:var(--mint-soft);border-color:var(--mint-line);color:var(--mint-ink)}
+.btn-reject{background:var(--coral-soft);border-color:var(--coral-line);color:var(--coral-ink)}
+.btn-reset-pin{background:var(--lav-soft);border-color:var(--lav-line);color:var(--lav-ink)}
+.btn-remove{background:var(--card);border-color:var(--coral-line);color:var(--coral-ink)}
+.btn-danger{background:var(--coral);border-color:var(--coral);color:#fff}
+.admin-member-list{display:flex;flex-direction:column;gap:5px}
+.admin-member-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px 2px;border-bottom:1.5px dashed var(--line)}
+.admin-member-row:last-child{border-bottom:0}
+.admin-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.remove-confirm{
+  flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  background:var(--coral-soft);border:1.5px solid var(--coral-line);border-radius:13px;padding:6px 9px;
+  font-size:10.5px;font-weight:700;color:var(--coral-ink);
+}
+.confirm-btns{display:flex;gap:5px}
+.demo-panel{border-style:dashed;background:var(--bar-bg)}
+.demo-panel .panel-hint{margin:0 2px 7px}
+.btn-rotate{margin:8px 0 2px;color:var(--lav-ink)}
+.admin-success{margin:8px 2px 0;padding:7px 11px;border-radius:12px;background:var(--mint-soft);border:1.5px solid var(--mint-line);color:var(--mint-ink);font-size:11.5px;font-weight:700;line-height:1.7}
+.sheet-mini{max-height:82%}
+.reset-success{margin:9px 2px 0;padding:8px 11px;border-radius:12px;background:var(--mint-soft);border:1.5px solid var(--mint-line);color:var(--mint-ink);font-size:12px;font-weight:800;line-height:1.8;text-align:center}
+
+.notify-row{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:0;text-align:right}
+.notify-ico{width:36px;height:36px;border-radius:12px;background:var(--yellow-soft);border:2px solid var(--yellow-line);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.notify-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.6}
+.notify-text b{font-size:13px;font-weight:800}
+.notify-text small{font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.7}
+.notify-pill{flex:0 0 auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--line);color:var(--ink-soft);border:1.5px solid var(--line-strong);white-space:nowrap}
+.notify-pill.on{background:var(--mint-soft);border-color:var(--mint-line);color:var(--mint-ink)}
+.notify-row.on .notify-ico{background:var(--mint-soft);border-color:var(--mint-line)}
+.logout-btn{color:var(--coral-ink);margin-top:10px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <header class="app-bar">
+    <div class="bar-card">
+      <button class="brand" id="btnGroup" type="button" aria-label="اطلاعات گروه و دعوت به گروه">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <g class="ant-wobble">
+              <line x1="21" y1="13" x2="25" y2="4.5" stroke="#8B7CF6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="25.6" cy="3.8" r="2.6" fill="#FCD34D" stroke="#E9B93A" stroke-width="1"/>
+            </g>
+            <rect x="6" y="12" width="20" height="17" rx="5.5" fill="#FB7185" stroke="#E5576F" stroke-width="1.6"/>
+            <rect x="10" y="15.5" width="12" height="8" rx="2.6" fill="#FEF3C7" stroke="#F2C94C" stroke-width="1.2"/>
+            <circle cx="16" cy="19.6" r="2.2" fill="#FB7185"/>
+            <circle cx="11.5" cy="26" r="1.1" fill="#FFD1D9"/>
+            <circle cx="15" cy="26" r="1.1" fill="#FFD1D9"/>
+            <circle cx="18.5" cy="26" r="1.1" fill="#FFD1D9"/>
+            <circle cx="22" cy="26" r="1.1" fill="#FFD1D9"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="groupTitle">واکی تاکی فان تایم</strong>
+          <small><i class="status-dot" aria-hidden="true"></i><span id="onlineLabel">۴ آنلاین</span> • صوتی زنده</small>
+        </span>
+      </button>
+      <button class="member-stack" id="btnMembers" type="button" aria-label="اعضای گروه"></button>
+      <button class="icon-btn" id="btnMute" type="button" aria-label="قطع یا وصل صدای رادیو" aria-pressed="false"></button>
+      <button class="me-avatar" id="btnProfile" type="button" aria-label="پروفایل من"></button>
+    </div>
+  </header>
+
+  <div class="stage">
+    <main class="feed" id="feed" aria-live="polite"></main>
+    <div class="live-pill" id="livePill" hidden>
+      <i class="rec-dot"></i><span>در حال پخش زنده</span><span class="live-time">۰:۰۰</span>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <footer class="composer">
+    <div class="emoji-pop" id="emojiPop" hidden></div>
+    <form class="text-row" id="textForm" autocomplete="off">
+      <button type="button" class="round-btn soft-yellow" id="btnEmoji" aria-label="انتخاب ایموجی">🙂</button>
+      <input type="text" class="text-input" id="txtInput" maxlength="500" placeholder="یه پیام بامزه بنویس…" enterkeyhint="send" aria-label="متن پیام">
+      <button type="submit" class="send-btn" id="btnSend" aria-label="ارسال پیام">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4l17.6-8.4L3.4 3.6 3.3 10l11 2-11 2z"/></svg>
+      </button>
+    </form>
+
+    <div class="dock">
+      <button class="dock-btn" id="dockMute" type="button" aria-pressed="false">
+        <span class="dock-ico"></span><span class="dock-txt">صدا</span>
+      </button>
+
+      <div class="ptt-col">
+        <div class="ptt-zone" id="pttZone">
+          <div class="ptt-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button class="ptt-btn" id="pttBtn" type="button" aria-label="نگه دار و حرف بزن">
+            <span class="ptt-antenna" aria-hidden="true"></span>
+            <span class="ptt-screen" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none"/>
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+                <path d="M12 18v3"/>
+                <path d="M8.5 21h7"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <div class="ptt-label" id="pttLabel">نگه دار و حرف بزن</div>
+      </div>
+
+      <button class="dock-btn photo-dock" id="dockPhoto" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="6" width="18" height="14" rx="4"/>
+          <circle cx="9" cy="12.5" r="1.7" fill="currentColor" stroke="none"/>
+          <path d="M4.5 18l5-4.2 3.5 3 2.6-2.2 4 3.6"/>
+        </svg>
+        <span>عکس</span>
+      </button>
+    </div>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+    <input type="file" id="avatarInput" accept="image/*" hidden>
+  </footer>
+
+  <!-- ===== Profile sheet ===== -->
+  <div class="overlay" id="profileOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+      <div class="sheet-grip"></div>
+      <button class="sheet-close" type="button" data-close="profileOverlay" aria-label="بستن">×</button>
+      <h2 id="profileTitle">پروفایل تو</h2>
+      <p class="sheet-sub">یه عکس بذار یا یکی از ۸ شخصیت بامزه رو انتخاب کن!</p>
+
+      <div class="profile-top">
+        <div class="profile-big" id="profilePreview"></div>
+        <div class="profile-actions">
+          <button class="btn-upload" id="btnUploadAvatar" type="button">📷 آپلود عکس پروفایل</button>
+          <p class="panel-hint">مربعی ۲۵۶×۲۵۶، خودکار سبک و آماده می‌شه</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="meName">اسم نمایشی</label>
+      <input id="meName" class="text-input wide" maxlength="24" placeholder="اسمت رو بنویس" autocomplete="off">
+
+      <div class="panel-title avatar-title">شخصیت‌های بامزه</div>
+      <div class="avatar-grid" id="avatarGrid"></div>
+      <button class="link-btn logout-btn" id="btnLogout" type="button">🚪 خروج از حساب</button>
+    </div>
+  </div>
+
+  <!-- ===== Group / Invite / About sheet ===== -->
+  <div class="overlay" id="groupOverlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="groupSheetTitle">
+      <div class="sheet-grip"></div>
+      <button class="sheet-close" type="button" data-close="groupOverlay" aria-label="بستن">×</button>
+
+      <div class="sheet-head">
+        <div class="sheet-icon" aria-hidden="true">📻</div>
+        <div>
+          <h2 id="groupSheetTitle">واکی تاکی فان تایم</h2>
+          <p class="sheet-sub" id="groupSub">گروه خصوصی • ۴ عضو</p>
+        </div>
+      </div>
+
+      <button class="admin-entry" id="btnAdmin" type="button" aria-label="پنل ادمین">
+        <span class="admin-entry-ico" aria-hidden="true">🛡️</span>
+        <span class="admin-entry-text"><b>پنل ادمین</b><small>درخواست‌های عضویت و مدیریت اعضا</small></span>
+        <span class="pending-badge" id="pendingBadge" hidden>۰</span>
+      </button>
+      <button class="link-btn" id="btnBackAdmin" type="button" hidden>↩️ بازگشت به مدیر (حالت نمایشی)</button>
+
+      <div class="panel">
+        <div class="panel-title">اعضای گروه</div>
+        <div class="member-list" id="membersList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">دعوت به گروه</div>
+        <div class="invite-row">
+          <input id="inviteLink" class="invite-input" readonly dir="ltr" aria-label="لینک دعوت">
+          <button class="btn-primary" id="btnCopyInvite" type="button">کپی لینک</button>
+        </div>
+        <p class="panel-hint">هر کی این لینک رو باز کنه، با کد دعوت <b dir="ltr" id="inviteCodeLabel">K7M2QX</b> به گروه اضافه می‌شه.</p>
+        <label class="switch-row">
+          <span><b>قفل گروه با کد PIN</b><small>برای ورود از لینک دعوت، کد ۴ رقمی هم پرسیده می‌شه</small></span>
+          <input type="checkbox" id="pinChk" class="switch-input">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+        <input id="pinInput" class="pin-input" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="کد ۴ رقمی (مثلاً ۲۴۶۸)" autocomplete="off" aria-label="کد PIN گروه" disabled>
+      </div>
+
+      <div class="panel panel-locked">
+        <div class="locked-row" aria-disabled="true" role="note">
+          <span class="locked-ico" aria-hidden="true">🔒</span>
+          <span class="locked-text"><b>چت خصوصی ۱به‌۱</b><small>به‌زودی — فعلاً غیرفعال</small></span>
+          <span class="soon-badge">به‌زودی</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label class="switch-row" style="margin-top:0">
+          <span><b>حالت شب پاستلی 🌙</b><small>پس‌زمینهٔ آروم و خوش‌رنگ برای شب‌ها</small></span>
+          <input type="checkbox" id="themeChk" class="switch-input">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="panel">
+        <button class="notify-row" id="btnNotify" type="button" aria-pressed="false">
+          <span class="notify-ico" aria-hidden="true">🔔</span>
+          <span class="notify-text"><b>اعلان پیام جدید</b><small id="notifyHint">با روشنکردن، برای پیام‌های جدید وقتی اپ بسته‌ست هم اعلان می‌گیری.</small></span>
+          <span class="notify-pill" id="notifyPill">خاموش</span>
+        </button>
+      </div>
+
+      <div class="credit-card">
+        <div class="credit-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <line x1="21" y1="13" x2="25" y2="4.5" stroke="#8B7CF6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="25.6" cy="3.8" r="2.6" fill="#FCD34D" stroke="#E9B93A" stroke-width="1"/>
+            <rect x="6" y="12" width="20" height="17" rx="5.5" fill="#FB7185" stroke="#E5576F" stroke-width="1.6"/>
+            <rect x="10" y="15.5" width="12" height="8" rx="2.6" fill="#FEF3C7" stroke="#F2C94C" stroke-width="1.2"/>
+            <circle cx="16" cy="19.6" r="2.2" fill="#FB7185"/>
+          </svg>
+        </div>
+        <div class="credit-text">
+          <b>واکی تاکی فان تایم</b>
+          <span>نسخهٔ ۲.۰ • گروهی، خصوصی و پاستلی</span>
+          <span class="credit-line">طراح و برنامه‌نویس: مرتضی زیار</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== v2: Gate screen (join / sign-in / notice) ===== -->
+  <section class="gate-screen" id="gateScreen" hidden aria-live="polite">
+    <div class="gate-view" id="gateJoin" hidden>
+      <div class="gate-head">
+        <div class="gate-badge" aria-hidden="true">📻</div>
+        <h2 class="gate-title">به گروه «واکی تاکی فان تایم» خوش اومدی!</h2>
+        <p class="gate-sub">یه اسم، نام کاربری یکتا و رمز شخصی انتخاب کن؛ ادمین درخواستت رو تأیید می‌کنه.</p>
+      </div>
+      <form class="gate-form" id="joinForm" autocomplete="off" novalidate>
+        <label class="gate-label" for="joinName">نام نمایشی</label>
+        <input id="joinName" class="text-input wide" maxlength="24" placeholder="مثلاً نگار" autocomplete="off">
+        <label class="gate-label" for="joinUsername">نام کاربری یکتا</label>
+        <input id="joinUsername" class="text-input wide gate-username" dir="ltr" maxlength="20" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <p class="form-hint">حروف انگلیسی کوچک، عدد، _ یا . — ۳ تا ۲۰ کاراکتر</p>
+        <div class="gate-label-row"><span class="gate-label">شخصیت بامزه</span></div>
+        <div class="join-avatar-row">
+          <div class="join-preview" id="joinPreview"></div>
+          <button class="btn-block btn-soft" id="btnJoinUpload" type="button" style="margin-top:0;width:auto;padding:8px 12px;font-size:11.5px">📷 آپلود عکس پروفایل</button>
+          <span class="form-hint" id="joinStatus" role="status" style="margin:0"></span>
+        </div>
+        <div class="avatar-grid gate-avatar-grid" id="joinAvatarGrid"></div>
+        <label class="gate-label" for="joinPin">رمز شخصی ۴ تا ۶ رقمی</label>
+        <input id="joinPin" class="text-input wide pin-masked" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password">
+        <label class="gate-label" for="joinPinConfirm">تکرار رمز شخصی</label>
+        <input id="joinPinConfirm" class="text-input wide pin-masked" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password">
+        <div class="form-error" id="joinError" role="alert" hidden></div>
+        <button class="btn-block btn-mint" id="btnJoinSubmit" type="submit">درخواست عضویت 📨</button>
+        <button class="link-btn" id="linkSignin" type="button">قبلاً عضو بودم؟ ورود با رمز</button>
+      </form>
+      <button class="link-btn gate-back" id="btnGateBack" type="button" hidden>↩️ بازگشت به اپ (حالت نمایشی)</button>
+      <input type="file" id="joinAvatarInput" accept="image/*" hidden>
+    </div>
+
+    <div class="gate-view" id="gateSignin" hidden>
+      <div class="gate-head">
+        <div class="gate-badge gate-badge-lav" aria-hidden="true">🔑</div>
+        <h2 class="gate-title">خوش برگشتی!</h2>
+        <p class="gate-sub">با نام کاربری و رمز شخصیت وارد گروه شو.</p>
+      </div>
+      <form class="gate-form" id="signinForm" autocomplete="off" novalidate>
+        <label class="gate-label" for="signinUsername">نام کاربری (@username)</label>
+        <input id="signinUsername" class="text-input wide gate-username" dir="ltr" maxlength="20" placeholder="username" autocomplete="username" autocapitalize="none" spellcheck="false">
+        <label class="gate-label" for="signinPin">رمز شخصی</label>
+        <input id="signinPin" class="text-input wide pin-masked" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="current-password">
+        <div class="form-error" id="signinError" role="alert" hidden></div>
+        <button class="btn-block btn-coral" id="btnSigninSubmit" type="submit">ورود به گروه</button>
+        <button class="link-btn" id="linkJoin" type="button">عضو جدید هستم؟ درخواست عضویت</button>
+      </form>
+    </div>
+
+    <div class="gate-view gate-notice" id="gateNotice" hidden>
+      <div class="notice-ico" id="noticeIco" aria-hidden="true">⌛</div>
+      <h2 class="gate-title" id="noticeTitle"></h2>
+      <p class="gate-sub" id="noticeText"></p>
+      <div class="notice-actions">
+        <button class="btn-block btn-soft" id="btnNoticeSignin" type="button">🔑 ورود با نام کاربری و رمز</button>
+        <button class="link-btn" id="btnNoticeBack" type="button" hidden>↩️ بازگشت به اپ (حالت نمایشی)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== v2: Pending approval screen ===== -->
+  <section class="pending-screen" id="pendingScreen" hidden>
+    <div class="pending-card-big">
+      <div class="pending-hourglass" aria-hidden="true">⏳</div>
+      <h2 class="gate-title">در انتظار تأیید ادمین</h2>
+      <p class="gate-sub">درخواست عضویتت ثبت شد! تا وقتی ادمین تأییدت نکنه، پیام‌ها، عکس‌ها و صداها برات قفل می‌مونن.</p>
+      <div class="pending-me" id="pendingMe"></div>
+      <button class="btn-block btn-soft" id="btnPendingCheck" type="button">🔄 بررسی دوباره</button>
+      <button class="link-btn" id="btnPendingBackAdmin" type="button" hidden>↩️ بازگشت به پنل ادمین (حالت نمایشی)</button>
+    </div>
+  </section>
+
+  <!-- ===== v2: Admin panel ===== -->
+  <div class="overlay" id="adminOverlay" hidden>
+    <div class="sheet admin-sheet" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="sheet-grip"></div>
+      <button class="sheet-close" type="button" data-close="adminOverlay" aria-label="بستن">×</button>
+      <div class="sheet-head admin-head">
+        <div class="sheet-icon" style="background:var(--yellow-soft);border-color:var(--yellow-line)" aria-hidden="true">🛡️</div>
+        <div>
+          <h2 id="adminTitle">پنل ادمین</h2>
+          <p class="sheet-sub">مدیریت عضویت‌ها، دعوت و امنیت گروه</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">درخواست‌های در انتظار تأیید <span class="count-pill" id="pendingCountPill">۰</span></div>
+        <div class="pending-list" id="pendingList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">اعضای گروه</div>
+        <div class="admin-member-list" id="adminMembersList"></div>
+        <div class="admin-success" id="adminMsg" role="status" hidden></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">لینک دعوت و امنیت</div>
+        <div class="invite-row">
+          <input id="adminInviteLink" class="invite-input" readonly dir="ltr" aria-label="لینک دعوت">
+          <button class="btn-primary" id="btnAdminCopyInvite" type="button">کپی</button>
+        </div>
+        <p class="panel-hint">کد فعال دعوت: <b dir="ltr" id="adminInviteCode">…</b></p>
+        <button class="btn-block btn-soft btn-rotate" id="btnRotateInvite" type="button">🔄 تعویض لینک دعوت</button>
+        <label class="switch-row">
+          <span><b>🔒 قفل عضویت جدید</b><small>وقتی قفل باشه، لینک دعوت پیام «عضویت جدید فعلاً توسط ادمین بسته شده است» نشون می‌ده</small></span>
+          <input type="checkbox" id="joinLockChk" class="switch-input">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+      </div>
+
+      <div class="panel demo-panel">
+        <div class="panel-title">🧪 حالت نمایشی</div>
+        <p class="panel-hint">برای دیدن فرم عضویت از دید کاربر جدید:</p>
+        <button class="btn-block btn-soft" id="btnDemoJoin" type="button">📨 باز کردن فرم دعوت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== v2: Reset member PIN modal ===== -->
+  <div class="overlay" id="resetPinOverlay" hidden>
+    <div class="sheet sheet-mini" role="dialog" aria-modal="true" aria-labelledby="resetPinTitle">
+      <div class="sheet-grip"></div>
+      <button class="sheet-close" type="button" data-close="resetPinOverlay" aria-label="بستن">×</button>
+      <div class="sheet-head">
+        <div class="sheet-icon" style="background:var(--lav-soft);border-color:var(--lav-line)" aria-hidden="true">🔑</div>
+        <div>
+          <h2 id="resetPinTitle">تغییر رمز</h2>
+          <p class="sheet-sub" id="resetPinSub"></p>
+        </div>
+      </div>
+      <label class="gate-label" for="resetPinNew">رمز جدید ۴ تا ۶ رقمی</label>
+      <input id="resetPinNew" class="text-input wide pin-masked" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password">
+      <label class="gate-label" for="resetPinConfirm">تکرار رمز جدید</label>
+      <input id="resetPinConfirm" class="text-input wide pin-masked" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password">
+      <div class="form-error" id="resetPinError" role="alert" hidden></div>
+      <div class="reset-success" id="resetPinSuccess" role="status" hidden></div>
+      <button class="btn-block btn-mint" id="btnResetPinSave" type="button">ذخیرهٔ رمز جدید</button>
+    </div>
+  </div>
+
+  <!-- ===== Lightbox ===== -->
+  <div class="overlay lightbox" id="lightbox" hidden>
+    <button class="lb-close" type="button" data-close="lightbox" aria-label="بستن عکس">×</button>
+    <img id="lightboxImg" src="" alt="عکس ارسالی">
+    <div class="lb-info" id="lightboxInfo"></div>
+  </div>
+
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ================================================================
+     واکی تاکی فان تایم — نسخهٔ ۲.۰ (حالت نمایشی محلی)
+     عضویت با نام کاربری @username + رمز شخصی هش‌شده • تأیید ادمین
+     پیام‌های صوتی: ۲۴ ساعت نگهداری • عکس‌ها: ۴۸ ساعت نگهداری • متن: دائمی
+     ================================================================ */
+
+  var APP_VERSION = '2.0.0';
+  var STORE_KEY = 'funtime-walkie.state.v2';
+  var OLD_STORE_KEYS = ['funtime-walkie.state.v1'];
+  var PIN_MAX_ATTEMPTS = 5;
+  var PIN_LOCK_MS = 60 * 1000;
+  var USERNAME_RE = /^[a-z0-9_.]{3,20}$/;
+  var TONES = ['lav', 'yellow', 'mint', 'coral'];
+  var HOUR = 3600 * 1000;
+  var DAY = 24 * HOUR;
+  var PHOTO_TTL = 2 * DAY;   /* عکس‌ها: حذف خودکار بعد از ۴۸ ساعت (۲ روز) */
+  var VOICE_TTL = DAY;       /* پیام‌های صوتی: حذف خودکار بعد از ۲۴ ساعت (۱ روز) */
+  var MAX_SIDE = 1280;
+  var PHOTO_QUALITY = 0.78;
+  var AVATAR_SIDE = 256;
+  var AVATAR_QUALITY = 0.82;
+  var VOICE_BPS = 24000;     /* نقطه‌به‌نقطهٔ کم‌حجم برای صدا: ۲۴ کیلوبیت بر ثانیه، مونو */
+  var MAX_MESSAGES = 200;
+  var VOICE_BARS = 22;
+
+  /* واکنش‌ها و ایموجی‌ها — فقط ایموجی‌های غیرحیوانی */
+  var QUICK_REACTIONS = ['😂', '❤️', '🔥', '👏', '😍', '👍'];
+  var MORE_REACTIONS = ['🥰', '🤩', '😎', '🤣', '😄', '😅', '🙌', '💪', '✨', '💯', '🎉', '🎈', '💜', '🧡', '💚', '💛', '☕', '📻', '🎧', '🍕', '🍩', '⭐', '🌟', '🙏', '😮', '🤝', '💫', '🌈', '🚀', '🎤'];
+  var PICKER_EMOJIS = QUICK_REACTIONS.concat(MORE_REACTIONS);
+
+  /* خطاهای صفحه برای بررسی سلامت */
+  window.__wtErrors = [];
+  window.addEventListener('error', function (e) { try { window.__wtErrors.push(String(e.message || e.error || 'error')); } catch (x) {} });
+  window.addEventListener('unhandledrejection', function (e) { try { window.__wtErrors.push('rejection: ' + String(e.reason)); } catch (x) {} });
+
+  /* ---------------- helpers ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+  function fa(v) { return String(v).replace(/[0-9]/g, function (d) { return FA_DIGITS.charAt(Number(d)); }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function uid() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+    return 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function clamp255(v) { return v < 0 ? 0 : (v > 255 ? 255 : v); }
+  function fmtSize(b) {
+    if (b == null || isNaN(b)) return '—';
+    if (b >= 1048576) {
+      var mb = Math.round(b / 104857.6) / 10;
+      return fa(String(mb).replace(/\.0$/, '')) + 'MB';
+    }
+    if (b >= 1024) return fa(Math.max(1, Math.round(b / 1024))) + 'KB';
+    return fa(Math.max(0, Math.round(b))) + 'B';
+  }
+  function formatDuration(sec) {
+    var s = Math.max(0, Math.round(Number(sec) || 0));
+    return fa(Math.floor(s / 60)) + ':' + fa(pad2(s % 60));
+  }
+  function timeShort(ts) {
+    try { var d = new Date(ts); return fa(pad2(d.getHours())) + ':' + fa(pad2(d.getMinutes())); } catch (e) { return ''; }
+  }
+  function remainingText(ms) {
+    if (ms <= 0) return 'در حال حذف…';
+    var d = Math.floor(ms / DAY);
+    var h = Math.floor((ms % DAY) / HOUR);
+    var m = Math.floor((ms % HOUR) / 60000);
+    if (d >= 1) return fa(d) + ' روز' + (h ? ' و ' + fa(h) + ' ساعت' : '');
+    if (h >= 1) return fa(h) + ' ساعت' + (m ? ' و ' + fa(m) + ' دقیقه' : '');
+    return fa(Math.max(1, m)) + ' دقیقه';
+  }
+  function expiresLabel(exp) {
+    var ms = exp - Date.now();
+    if (ms <= 0) return 'در حال حذف…';
+    return 'حذف خودکار: ' + remainingText(ms) + ' دیگه';
+  }
+  function randWave(n, seed) {
+    var out = [], s = (seed || 1) % 233280;
+    for (var i = 0; i < n; i++) {
+      s = (s * 9301 + 49297) % 233280;
+      var r = s / 233280;
+      var env = 0.45 + 0.55 * Math.sin(Math.PI * (i + 1) / (n + 1));
+      out.push(Math.max(14, Math.min(100, Math.round(env * (28 + r * 72)))));
+    }
+    return out;
+  }
+  function makeInviteCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+    for (var i = 0; i < 6; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    return out;
+  }
+
+  /* ---------------- v2: username / PIN hashing helpers ---------------- */
+  function normalizeDigits(v) {
+    return String(v == null ? '' : v)
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+  }
+  function cleanPin(v) {
+    return normalizeDigits(v).replace(/[^0-9]/g, '').slice(0, 6);
+  }
+  function normUsername(v) {
+    var s = String(v == null ? '' : v).trim().toLowerCase();
+    while (s.charAt(0) === '@') s = s.slice(1);
+    return s;
+  }
+  function randomSaltHex() {
+    var bytes = new Uint8Array(16), i;
+    try { crypto.getRandomValues(bytes); }
+    catch (e) { for (i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256); }
+    var out = '';
+    for (i = 0; i < bytes.length; i++) out += ('0' + bytes[i].toString(16)).slice(-2);
+    return out;
+  }
+  /* SHA-256 خالص JS — فقط وقتی که Web Crypto در دسترس نباشد (مثلاً http روی شبکهٔ محلی) */
+  function sha256Fallback(str) {
+    function utf8Bytes(s) {
+      var out = [];
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if (c < 0x80) out.push(c);
+        else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+        else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+          var c2 = s.charCodeAt(++i);
+          var cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+          out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      }
+      return out;
+    }
+    var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = utf8Bytes(str);
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255, (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    function rr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (var off = 0; off < bytes.length; off += 64) {
+      var w = new Array(64), i;
+      for (i = 0; i < 16; i++) w[i] = (bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) | (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3];
+      for (i = 16; i < 64; i++) {
+        var s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        var s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K[i] + w[i]) | 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (var j = 0; j < 8; j++) out += ('00000000' + (H[j] >>> 0).toString(16)).slice(-8);
+    return out;
+  }
+  function sha256Hex(str) {
+    try {
+      if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+        return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function (buf) {
+          var b = new Uint8Array(buf), out = '';
+          for (var i = 0; i < b.length; i++) out += ('0' + b[i].toString(16)).slice(-2);
+          return out;
+        });
+      }
+    } catch (e) {}
+    return Promise.resolve(sha256Fallback(str));
+  }
+  function hashPin(pin, salt) { return sha256Hex(String(salt) + ':' + String(pin)); }
+  function verifyPinHash(pin, salt, hash) {
+    if (!salt || !hash) return Promise.resolve(false);
+    return hashPin(pin, salt).then(function (h) { return h === hash; });
+  }
+
+  /* ---------------- avatars: 8 انسانیِ بامزه، بدون هیچ حیوانی ---------------- */
+  var AVATARS = [
+    { id: 'curly', name: 'فرفریِ عینکی' },
+    { id: 'beanie', name: 'کلاه‌پولکیِ خندان' },
+    { id: 'dj', name: 'دی‌جیِ هدفون‌به‌گوش' },
+    { id: 'bun', name: 'موبسته با قهوه' },
+    { id: 'shades', name: 'عینک‌آفتابیِ خوش‌حال' },
+    { id: 'mustache', name: 'سبیل‌کلفتِ خندان' },
+    { id: 'cap', name: 'کلاه‌لبه‌دارِ سرحال' },
+    { id: 'headband', name: 'هدبندِ خنده‌رو' }
+  ];
+
+  var avSeq = 0;
+  function avWrap(id, bg, inner, label) {
+    avSeq += 1;
+    var clip = 'avc' + avSeq;
+    return '<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label || 'شخصیت') + '">' +
+      '<defs><clipPath id="' + clip + '"><circle cx="48" cy="48" r="48"/></clipPath></defs>' +
+      '<g clip-path="url(#' + clip + ')"><rect width="96" height="96" fill="' + bg + '"/>' + inner + '</g></svg>';
+  }
+  function avShoulders(c) { return '<path d="M10 96 C10 76 26 67 48 67 C70 67 86 76 86 96 Z" fill="' + c + '"/>'; }
+  function avNeck(c) { return '<rect x="41" y="52" width="14" height="18" rx="7" fill="' + c + '"/>'; }
+  function avEars(c) { return '<circle cx="29.5" cy="44" r="4.6" fill="' + c + '"/><circle cx="66.5" cy="44" r="4.6" fill="' + c + '"/>'; }
+  function avHead(skin) { return '<ellipse cx="48" cy="41" rx="19" ry="21" fill="' + skin + '"/>'; }
+  function avEyes(dy) {
+    dy = dy || 0;
+    return '<ellipse cx="40" cy="' + (42 + dy) + '" rx="2.7" ry="3.2" fill="#2F2A45"/><ellipse cx="56" cy="' + (42 + dy) + '" rx="2.7" ry="3.2" fill="#2F2A45"/>' +
+      '<circle cx="40.9" cy="' + (41 + dy) + '" r="0.95" fill="#fff"/><circle cx="56.9" cy="' + (41 + dy) + '" r="0.95" fill="#fff"/>';
+  }
+  function avBrows(c, dy) {
+    dy = dy || 0;
+    var y1 = 36.5 + dy, y2 = 34.6 + dy;
+    return '<path d="M36.5 ' + y1 + ' Q40 ' + y2 + ' 43.5 ' + y1 + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M52.5 ' + y1 + ' Q56 ' + y2 + ' 59.5 ' + y1 + '" fill="none" stroke="' + c + '" stroke-width="2" stroke-linecap="round"/>';
+  }
+  function avNose() { return '<path d="M48 46 Q46.3 49.2 48.8 49.8" fill="none" stroke="#B0785A" stroke-width="1.8" stroke-linecap="round"/>'; }
+  function avSmile() { return '<path d="M42 51 Q48 56.5 54 51" fill="none" stroke="#3B2F4A" stroke-width="2.4" stroke-linecap="round"/>'; }
+  function avBlush() { return '<ellipse cx="33.5" cy="49.5" rx="4.2" ry="2.6" fill="#F87171" opacity=".36"/><ellipse cx="62.5" cy="49.5" rx="4.2" ry="2.6" fill="#F87171" opacity=".36"/>'; }
+
+  var AV_BUILD = {
+    curly: function (label) {
+      var hair = '#3B2F4A', skin = '#F4C7A1', skinD = '#E0AC86';
+      var inner = avShoulders('#6EE7B7') + avNeck(skinD) +
+        '<g fill="' + hair + '"><circle cx="30" cy="30" r="10"/><circle cx="40" cy="21" r="11"/><circle cx="52" cy="19" r="11"/><circle cx="63" cy="25" r="10"/><circle cx="68" cy="36" r="7"/><circle cx="28" cy="39" r="7"/></g>' +
+        avEars(skinD) + avHead(skin) +
+        '<g fill="' + hair + '"><circle cx="34" cy="29" r="6"/><circle cx="44" cy="25" r="6.5"/><circle cx="55" cy="26" r="6.5"/><circle cx="63" cy="31" r="5.5"/></g>' +
+        avBrows(hair) + avEyes() + avNose() + avBlush() + avSmile() +
+        '<circle cx="40" cy="42" r="7.6" fill="rgba(255,255,255,.4)" stroke="#2F2A45" stroke-width="2.2"/>' +
+        '<circle cx="56" cy="42" r="7.6" fill="rgba(255,255,255,.4)" stroke="#2F2A45" stroke-width="2.2"/>' +
+        '<path d="M47.6 42 H48.4 M32.4 41 L28.5 42.6 M63.6 41 L67.5 42.6" fill="none" stroke="#2F2A45" stroke-width="2.2" stroke-linecap="round"/>';
+      return avWrap('curly', '#EDE9FE', inner, label);
+    },
+    beanie: function (label) {
+      var hair = '#6B4226', skin = '#F7D3B5', skinD = '#E6B994';
+      var inner = avShoulders('#FDA4AF') + avNeck(skinD) +
+        '<path d="M29.5 36 Q25 45 30 49 Q33 43 33 35 Z" fill="' + hair + '"/><path d="M66.5 36 Q71 45 66 49 Q63 43 63 35 Z" fill="' + hair + '"/>' +
+        avEars(skinD) + avHead(skin) +
+        avEyes() + avNose() + avBlush() + avSmile() +
+        '<path d="M27 35 C27 16 69 16 69 35 Z" fill="#FB7185"/>' +
+        '<path d="M40 22 V30 M48 20 V30 M56 22 V30" fill="none" stroke="#E9596F" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>' +
+        '<rect x="24" y="28" width="48" height="11" rx="5.5" fill="#FFE4E6" stroke="#F9A8B4" stroke-width="1.6"/>' +
+        '<circle cx="48" cy="15" r="6.5" fill="#FCD34D" stroke="#E9B93A" stroke-width="1.6"/>';
+      return avWrap('beanie', '#FEF3C7', inner, label);
+    },
+    dj: function (label) {
+      var hair = '#2F2A45', skin = '#E8B48C', skinD = '#D29C72';
+      var inner = avShoulders('#A78BFA') + avNeck(skinD) +
+        '<path d="M29 44 C29 20 67 20 67 44 C63 32 56 30 48 30 C40 30 33 32 29 44 Z" fill="' + hair + '"/>' +
+        '<path d="M44 27 Q51 17 58 24 Q51 25 48 31 Z" fill="' + hair + '"/>' +
+        avEars(skinD) + avHead(skin) +
+        avBrows(hair) + avEyes() + avNose() + avBlush() + avSmile() +
+        '<path d="M26 44 C24 11 72 11 70 44" fill="none" stroke="#4C3F91" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="18.5" y="34" width="13.5" height="20" rx="6.7" fill="#FCD34D" stroke="#4C3F91" stroke-width="2.5"/>' +
+        '<rect x="64" y="34" width="13.5" height="20" rx="6.7" fill="#FCD34D" stroke="#4C3F91" stroke-width="2.5"/>';
+      return avWrap('dj', '#D1FAE5', inner, label);
+    },
+    bun: function (label) {
+      var hair = '#5B3A29', skin = '#F4C7A1', skinD = '#E0AC86';
+      var inner = avShoulders('#FCD34D') + avNeck(skinD) +
+        '<circle cx="48" cy="12.5" r="8.5" fill="' + hair + '"/>' +
+        '<path d="M44 20 Q48 17 52 20" fill="none" stroke="#7A5238" stroke-width="1.6" stroke-linecap="round"/>' +
+        avEars(skinD) + avHead(skin) +
+        '<path d="M28 43 C28 21 68 21 68 43 C64 33 57 30 48 30 C39 30 32 33 28 43 Z" fill="' + hair + '"/>' +
+        avBrows(hair) + avEyes() + avNose() + avBlush() + avSmile() +
+        '<g><rect x="58" y="70" width="20" height="18" rx="4.5" fill="#fff" stroke="#B0785A" stroke-width="2"/>' +
+        '<path d="M78 74 q7 2 0 9" fill="none" stroke="#B0785A" stroke-width="2"/>' +
+        '<rect x="57" y="65.5" width="22" height="6.5" rx="3.2" fill="#A78BFA"/>' +
+        '<path d="M64 63 q-2 -3 0 -5 M71 63 q-2 -3 0 -5" fill="none" stroke="#C9B8F7" stroke-width="2" stroke-linecap="round"/></g>';
+      return avWrap('bun', '#FFE4E6', inner, label);
+    },
+    shades: function (label) {
+      var hair = '#1F2937', skin = '#D9A07A', skinD = '#C48B64';
+      var inner = avShoulders('#FB7185') + avNeck(skinD) +
+        '<path d="M28 36 L32 20 L40 27 L47 15 L54 27 L62 20 L66 36 C60 29 36 29 28 36 Z" fill="' + hair + '"/>' +
+        avEars(skinD) + avHead(skin) +
+        '<path d="M35 35.5 Q39 36 43 35.5" fill="none" stroke="' + hair + '" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M52 34 Q56.5 30 61 33.5" fill="none" stroke="' + hair + '" stroke-width="2" stroke-linecap="round"/>' +
+        avNose() + avBlush() + avSmile() +
+        '<rect x="29.5" y="37" width="15" height="10" rx="4.6" fill="#2F2A45"/><rect x="51.5" y="37" width="15" height="10" rx="4.6" fill="#2F2A45"/>' +
+        '<path d="M44.5 40 Q48 38.4 51.5 40 M29.5 40 L26.5 42.5 M66.5 40 L69.5 42.5" fill="none" stroke="#2F2A45" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<path d="M32.5 39.5 L36.5 44 M35.5 39 L38.5 41.5 M54.5 39.5 L58.5 44 M57.5 39 L60.5 41.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".72"/>';
+      return avWrap('shades', '#FEF3C7', inner, label);
+    },
+    mustache: function (label) {
+      var hair = '#4A3728', skin = '#F4C7A1', skinD = '#E0AC86';
+      var inner = avShoulders('#6EE7B7') + avNeck(skinD) + avEars(skinD) + avHead(skin) +
+        '<path d="M29 40 C28 19 68 17 67 40 C64 30 54 27 46 28 C38 29 32 33 29 40 Z" fill="' + hair + '"/>' +
+        '<path d="M35.5 37 Q39.5 33.5 44 37" fill="none" stroke="' + hair + '" stroke-width="2.7" stroke-linecap="round"/>' +
+        '<path d="M52 37 Q56.5 33.5 60.5 37" fill="none" stroke="' + hair + '" stroke-width="2.7" stroke-linecap="round"/>' +
+        avEyes() + avNose() + avBlush() +
+        '<path d="M48 51.5 C44 46.3 34.5 46.5 32.5 52.2 C37.5 56.4 44.5 55.2 48 53 C51.5 55.2 58.5 56.4 63.5 52.2 C61.5 46.5 52 46.3 48 51.5 Z" fill="#3B2F4A"/>' +
+        '<path d="M40 57.5 Q48 62.5 56 57.5" fill="none" stroke="#3B2F4A" stroke-width="2.2" stroke-linecap="round"/>';
+      return avWrap('mustache', '#EDE9FE', inner, label);
+    },
+    cap: function (label) {
+      var hair = '#3B2F4A', skin = '#F7D3B5', skinD = '#E6B994';
+      var inner = avShoulders('#A78BFA') + avNeck(skinD) +
+        '<path d="M29.5 38 Q25 46 30 50 Q33 44 33 36 Z" fill="' + hair + '"/><path d="M66.5 38 Q71 46 66 50 Q63 44 63 36 Z" fill="' + hair + '"/>' +
+        avEars(skinD) + avHead(skin) +
+        avBrows(hair, 3) + avEyes(2) + avNose() + avBlush() +
+        '<path d="M40 50 Q48 60 56 50 Q48 53.5 40 50 Z" fill="#3B2F4A"/>' +
+        '<path d="M45 55.4 Q48 58.6 51 55.4 Q48 54.2 45 55.4 Z" fill="#FB7185"/>' +
+        '<path d="M27 34 C27 13 69 13 69 34 Z" fill="#36D399"/>' +
+        '<ellipse cx="48" cy="34" rx="27" ry="5.6" fill="#1FA97C"/>' +
+        '<circle cx="48" cy="13" r="3.6" fill="#1FA97C"/>' +
+        '<path d="M48 20 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 Z" fill="#FEF3C7"/>';
+      return avWrap('cap', '#FFE4E6', inner, label);
+    },
+    headband: function (label) {
+      var hair = '#7A4E2D', skin = '#E8B48C', skinD = '#D29C72';
+      var inner = avShoulders('#FCD34D') + avNeck(skinD) +
+        '<path d="M26 44 C26 18 70 18 70 44 L70 56 C66 52 64.5 47 64.5 41 C58 32 38 32 31.5 41 C31.5 47 30 52 26 56 Z" fill="' + hair + '"/>' +
+        avEars(skinD) + avHead(skin) +
+        '<path d="M36.5 43 Q40 39 43.5 43" fill="none" stroke="#2F2A45" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M52.5 43 Q56 39 59.5 43" fill="none" stroke="#2F2A45" stroke-width="2.4" stroke-linecap="round"/>' +
+        avNose() + avBlush() +
+        '<path d="M39 50 Q48 54 57 50 Q56 60 48 60 Q40 60 39 50 Z" fill="#3B2F4A"/>' +
+        '<path d="M43 57.5 Q48 55.5 53 57.5 Q51 60.6 48 60.6 Q45 60.6 43 57.5 Z" fill="#FB7185"/>' +
+        '<path d="M28 35 C34 25 62 25 68 35" fill="none" stroke="#FB7185" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="69.5" cy="33" r="4.6" fill="#FB7185"/>' +
+        '<path d="M71 36 L75 44 M68 37 L69 45" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>';
+      return avWrap('headband', '#D1FAE5', inner, label);
+    }
+  };
+
+  function avatarSvg(id, label) {
+    var b = AV_BUILD[id] || AV_BUILD.beanie;
+    return b(label);
+  }
+  function avatarHtml(p, size, label) {
+    var name = label || (p && (p.name || p.senderName)) || 'کاربر';
+    var box = 'width:' + size + 'px;height:' + size + 'px';
+    if (p && p.avatarUrl) {
+      return '<span class="av-svg-wrap" style="display:block;' + box + '"><img src="' + p.avatarUrl + '" alt="' + esc(name) + '" style="width:100%;height:100%;object-fit:cover;display:block"></span>';
+    }
+    var svg = avatarSvg((p && p.avatarId) || 'beanie', name);
+    return '<span class="av-svg-wrap" style="display:block;' + box + '">' + svg + '</span>';
+  }
+
+  /* ---------------- icons ---------------- */
+  var ICON_VOL_ON = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var ICON_VOL_OFF = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.5l5 5"/><path d="M21.5 9.5l-5 5"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>';
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4"/><rect x="13.5" y="5" width="4" height="14" rx="1.4"/></svg>';
+
+  /* ---------------- radio sound (Web Audio, بدون فایل خارجی) ---------------- */
+  var RadioFX = (function () {
+    var ctx = null, master = null, muted = false;
+    var AC = window.AudioContext || window.webkitAudioContext;
+
+    function ensure() {
+      if (!AC) return null;
+      if (!ctx) {
+        try {
+          ctx = new AC();
+          master = ctx.createGain();
+          master.gain.value = muted ? 0 : 0.85;
+          master.connect(ctx.destination);
+        } catch (e) { ctx = null; return null; }
+      }
+      try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      return ctx;
+    }
+    function setMuted(m) {
+      muted = !!m;
+      if (master && ctx) { try { master.gain.setTargetAtTime(muted ? 0 : 0.85, ctx.currentTime, 0.02); } catch (e) {} }
+    }
+    function noiseBuffer(seconds) {
+      var len = Math.max(1, Math.floor(ctx.sampleRate * seconds));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+    function click(t, level) {
+      var src = ctx.createBufferSource(); src.buffer = noiseBuffer(0.03);
+      var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1400;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(level || 0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+      src.connect(hp); hp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + 0.035);
+    }
+    function tone(t, f0, f1, dur, level, type) {
+      var o = ctx.createOscillator(); o.type = type || 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(level, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.02);
+    }
+    function staticBurst(t, dur, level, f0, f1) {
+      var src = ctx.createBufferSource(); src.buffer = noiseBuffer(dur + 0.02);
+      var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.9;
+      bp.frequency.setValueAtTime(f0, t);
+      bp.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(level, t + 0.015);
+      g.gain.setValueAtTime(level, t + Math.max(0.02, dur * 0.55));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + dur + 0.02);
+    }
+    /* شروع ارسال: کلیک رادیویی + بوق کوتاه «راجر» */
+    function pttStart() {
+      if (!ensure()) return;
+      var t = ctx.currentTime + 0.01;
+      click(t, 0.32);
+      tone(t + 0.02, 980, 980, 0.075, 0.14, 'square');
+      tone(t + 0.11, 1320, 1320, 0.095, 0.14, 'square');
+    }
+    /* پایان ارسال: «کیشششش!» کلاسیک + کلیک */
+    function pttEnd() {
+      if (!ensure()) return;
+      var t = ctx.currentTime + 0.01;
+      staticBurst(t, 0.26, 0.5, 2600, 620);
+      click(t + 0.27, 0.24);
+    }
+    /* رسیدن پیام: کیششش نرم + جیک ظریف */
+    function pttReceive() {
+      if (!ensure()) return;
+      var t = ctx.currentTime + 0.01;
+      staticBurst(t, 0.16, 0.32, 1800, 900);
+      tone(t + 0.15, 1250, 1750, 0.085, 0.12, 'sine');
+      tone(t + 0.25, 1750, 2100, 0.07, 0.09, 'sine');
+    }
+    function testSound() {
+      if (!ensure()) return;
+      pttStart();
+      setTimeout(function () { if (ensure()) pttEnd(); }, 300);
+      setTimeout(function () { if (ensure()) pttReceive(); }, 760);
+    }
+    /* برای پیام صوتی شبیه‌سازی‌شده: صداهای رادیوییِ نامفهوم با «کیششش» پایانی */
+    function playBabble(durationSec, onEnd) {
+      if (!ensure()) {
+        var t = setTimeout(function () { if (onEnd) onEnd(); }, Math.max(600, (durationSec || 2) * 1000));
+        return { stop: function () { clearTimeout(t); } };
+      }
+      var t0 = ctx.currentTime + 0.03;
+      var t = t0;
+      var nodes = [];
+      var stopped = false;
+      var dur = Math.max(0.6, Number(durationSec) || 2);
+      var guard = 0;
+      while (t < t0 + dur - 0.14 && guard < 120) {
+        guard += 1;
+        var len = 0.07 + Math.random() * 0.16;
+        var src = ctx.createBufferSource(); src.buffer = noiseBuffer(len + 0.02);
+        var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3 + Math.random() * 3.5;
+        var base = 480 + Math.random() * 950;
+        bp.frequency.setValueAtTime(base, t);
+        bp.frequency.linearRampToValueAtTime(base * (0.7 + Math.random() * 0.7), t + len);
+        var g = ctx.createGain();
+        var lvl = 0.09 + Math.random() * 0.1;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(lvl, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        src.connect(bp); bp.connect(g); g.connect(master);
+        src.start(t); src.stop(t + len + 0.03);
+        nodes.push(src);
+        t += len + (Math.random() < 0.3 ? 0.12 : 0.025);
+      }
+      var timer = setTimeout(function () { if (!stopped && onEnd) onEnd(); }, dur * 1000);
+      return {
+        stop: function () {
+          stopped = true; clearTimeout(timer);
+          for (var i = 0; i < nodes.length; i++) { try { nodes[i].stop(0); } catch (e) {} }
+        }
+      };
+    }
+    return { ensure: ensure, setMuted: setMuted, isMuted: function () { return muted; }, pttStart: pttStart, pttEnd: pttEnd, pttReceive: pttReceive, testSound: testSound, playBabble: playBabble };
+  })();
+
+  /* ---------------- state (v2) ---------------- */
+  var state = null;
+  var openReactFor = null;
+  var reactMoreOpen = false;
+  var joinDraft = { avatarId: 'beanie', avatarUrl: null };
+  var resetPinTarget = null;
+  var resetPinDone = false;
+  var gateState = { mode: null, preview: false, inviteValid: false };
+  var signinTimer = null;
+
+  function demoMemberSeeds() {
+    return [
+      { id: 'me', name: 'شما', username: 'admin', avatarId: 'beanie', avatarUrl: null, role: 'owner', status: 'approved', tone: 'coral', online: true },
+      { id: 'u-sara', name: 'سارا', username: 'sara', avatarId: 'bun', avatarUrl: null, role: 'member', status: 'approved', tone: 'lav', online: true },
+      { id: 'u-omid', name: 'امید', username: 'omid', avatarId: 'curly', avatarUrl: null, role: 'member', status: 'approved', tone: 'yellow', online: true },
+      { id: 'u-nima', name: 'نیما', username: 'nima', avatarId: 'dj', avatarUrl: null, role: 'member', status: 'approved', tone: 'mint', online: true }
+    ];
+  }
+  function defaultState() {
+    return {
+      v: 2,
+      me: { name: 'شما', avatarId: 'beanie', avatarUrl: null },
+      sessionId: 'me',
+      members: demoMemberSeeds(),
+      room: {
+        id: 'room-demo', roomType: 'group', name: 'واکی تاکی فان تایم',
+        inviteCode: makeInviteCode(), pinEnabled: false, pin: '',
+        joinLocked: false,
+        settings: { photoTtlHours: 48, voiceTtlHours: 24, dmEnabled: false }
+      },
+      theme: 'light',
+      muted: false,
+      notify: false,
+      messages: []
+    };
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 2 || !Array.isArray(s.messages) || !Array.isArray(s.members)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function memberById(id) {
+    if (!state || !state.members) return null;
+    for (var i = 0; i < state.members.length; i++) if (state.members[i].id === id) return state.members[i];
+    return null;
+  }
+  function approvedMembers() {
+    return state.members.filter(function (m) { return m.status === 'approved'; });
+  }
+  function otherApprovedMembers() {
+    return approvedMembers().filter(function (m) { return m.id !== 'me'; });
+  }
+  function pendingRequests() {
+    return state.members.filter(function (m) { return m.status === 'pending'; });
+  }
+  function pendingCount() { return pendingRequests().length; }
+  function currentMember() { return state && state.sessionId ? memberById(state.sessionId) : null; }
+  function isApprovedSession() { var m = currentMember(); return !!(m && m.status === 'approved'); }
+  function isAdminSession() {
+    var m = currentMember();
+    return !!(m && m.status === 'approved' && (m.role === 'owner' || m.role === 'admin'));
+  }
+  function isPendingSession() { var m = currentMember(); return !!(m && m.status === 'pending'); }
+  function memberByUsername(u) {
+    var n = normUsername(u);
+    if (!n) return null;
+    for (var i = 0; i < state.members.length; i++) if (normUsername(state.members[i].username) === n) return state.members[i];
+    return null;
+  }
+  function syncCurrentProfileToMember() {
+    if (!state || !state.sessionId || !state.me) return;
+    var m = memberById(state.sessionId);
+    if (m) { m.name = state.me.name; m.avatarId = state.me.avatarId; m.avatarUrl = state.me.avatarUrl; }
+  }
+  function applySessionProfile(member) {
+    if (!member) return;
+    state.me = { name: member.name, avatarId: member.avatarId || null, avatarUrl: member.avatarUrl || null };
+  }
+  function stripHeavy(st) {
+    var copy = JSON.parse(JSON.stringify(st));
+    for (var i = 0; i < copy.messages.length - 4; i++) {
+      var m = copy.messages[i];
+      if (m.type !== 'text' && m.mediaUrl && m.mediaUrl.length > 4000) { m.mediaUrl = null; if (m.type === 'voice') m.simulated = true; }
+    }
+    return copy;
+  }
+  function saveState() {
+    if (!state) return;
+    try { syncCurrentProfileToMember(); } catch (e) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+    catch (e) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(stripHeavy(state))); } catch (e2) {}
+    }
+  }
+  function byId(id) {
+    for (var i = 0; i < state.messages.length; i++) if (state.messages[i].id === id) return state.messages[i];
+    return null;
+  }
+  function toneFor(m) {
+    if (m.tone) return m.tone;
+    if (state && m.senderId === state.sessionId) return 'coral';
+    var map = { 'u-sara': 'lav', 'u-omid': 'yellow', 'u-nima': 'mint' };
+    return map[m.senderId] || 'lav';
+  }
+
+  /* ---------------- media helpers ---------------- */
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise(function (resolve) {
+      try { canvas.toBlob(function (b) { resolve(b); }, type, quality); } catch (e) { resolve(null); }
+    });
+  }
+  function canvasToBlobAuto(canvas, quality) {
+    return canvasToBlob(canvas, 'image/webp', quality).then(function (b) {
+      if (b && b.type === 'image/webp') return { blob: b, mime: 'image/webp' };
+      return canvasToBlob(canvas, 'image/jpeg', quality).then(function (j) { return { blob: j, mime: 'image/jpeg' }; });
+    });
+  }
+  function blobToDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result)); };
+      r.onerror = function () { reject(new Error('read fail')); };
+      r.readAsDataURL(blob);
+    });
+  }
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+        return createImageBitmap(file);
+      }).catch(function () { return loadImageEl(file); });
+    }
+    return loadImageEl(file);
+  }
+  function loadImageEl(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        resolve(img);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 800);
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error('bad image')); };
+      img.src = url;
+    });
+  }
+  /* همهٔ عکس‌ها از روی Canvas دوباره کدگذاری می‌شوند؛ این کار فشرده‌شان می‌کند و
+     همهٔ متادیتای پنهان عکس (موقعیت مکانی، مدل دوربین و…) را هم پاک می‌کند. */
+  function compressPhotoFile(file) {
+    return loadBitmap(file).then(function (src) {
+      var sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight;
+      if (!sw || !sh) throw new Error('bad size');
+      var scale = Math.min(1, MAX_SIDE / Math.max(sw, sh));
+      var w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src, 0, 0, w, h);
+      if (src.close) { try { src.close(); } catch (e) {} }
+      return canvasToBlobAuto(c, PHOTO_QUALITY).then(function (out) {
+        if (!out.blob) throw new Error('encode fail');
+        return blobToDataUrl(out.blob).then(function (dataUrl) {
+          return { blob: out.blob, mime: out.mime, dataUrl: dataUrl, origBytes: file.size, newBytes: out.blob.size, width: w, height: h };
+        });
+      });
+    });
+  }
+  function compressAvatarFile(file) {
+    return loadBitmap(file).then(function (src) {
+      var sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight;
+      if (!sw || !sh) throw new Error('bad size');
+      var side = Math.min(sw, sh);
+      var sx = (sw - side) / 2, sy = (sh - side) / 2;
+      var c = document.createElement('canvas'); c.width = AVATAR_SIDE; c.height = AVATAR_SIDE;
+      var ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(src, sx, sy, side, side, 0, 0, AVATAR_SIDE, AVATAR_SIDE);
+      if (src.close) { try { src.close(); } catch (e) {} }
+      return canvasToBlobAuto(c, AVATAR_QUALITY).then(function (out) {
+        if (!out.blob) throw new Error('encode fail');
+        return blobToDataUrl(out.blob).then(function (dataUrl) {
+          return { dataUrl: dataUrl, newBytes: out.blob.size, origBytes: file.size, mime: out.mime };
+        });
+      });
+    });
+  }
+  function waveformFromBlob(blob, bars) {
+    return new Promise(function (resolve) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || !blob.arrayBuffer) { resolve(randWave(bars, 11)); return; }
+        blob.arrayBuffer().then(function (ab) {
+          var actx = new AC();
+          var done = false;
+          function finish(w) { if (done) return; done = true; try { actx.close(); } catch (e) {} resolve(w); }
+          try {
+            var p = actx.decodeAudioData(ab, function (buf) { finish(peaksOf(buf)); }, function () { finish(randWave(bars, 13)); });
+            if (p && p.then) p.then(function (buf) { finish(peaksOf(buf)); }, function () { finish(randWave(bars, 13)); });
+          } catch (e) { finish(randWave(bars, 13)); }
+          setTimeout(function () { finish(randWave(bars, 17)); }, 2500);
+        }).catch(function () { resolve(randWave(bars, 19)); });
+      } catch (e) { resolve(randWave(bars, 23)); }
+      function peaksOf(buf) {
+        var data = buf.getChannelData(0);
+        var step = Math.floor(data.length / bars) || 1;
+        var peaks = [], max = 0.0001;
+        for (var i = 0; i < bars; i++) {
+          var s = 0, cnt = 0;
+          var jump = Math.max(1, Math.floor(step / 48));
+          for (var j = i * step; j < Math.min(data.length, (i + 1) * step); j += jump) { s += Math.abs(data[j]); cnt++; }
+          var v = cnt ? s / cnt : 0;
+          peaks.push(v); if (v > max) max = v;
+        }
+        return peaks.map(function (v) { return Math.max(12, Math.min(100, Math.round(12 + 88 * Math.pow(v / max, 0.6)))); });
+      }
+    });
+  }
+
+  /* ---------------- text formatting (toasts) ---------------- */
+  var toastTimer = null;
+  function showToast(msg) {
+    var t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------------- rendering ---------------- */
+  function reactionChipsHtml(m) {
+    var keys = Object.keys(m.reactions || {});
+    var html = '';
+    for (var i = 0; i < keys.length; i++) {
+      var e = keys[i], users = m.reactions[e] || [];
+      if (!users.length) continue;
+      var mine = users.indexOf('me') >= 0;
+      html += '<button type="button" class="reaction-chip' + (mine ? ' mine' : '') + '" data-act="react" data-id="' + m.id + '" data-emoji="' + e + '" aria-label="واکنش ' + e + '" aria-pressed="' + mine + '">' +
+        '<span class="rc-emoji">' + e + '</span><span class="rc-count">' + fa(users.length) + '</span></button>';
+    }
+    return html;
+  }
+  function reactBarHtml(m) {
+    var emojis = reactMoreOpen ? QUICK_REACTIONS.concat(MORE_REACTIONS) : QUICK_REACTIONS;
+    var html = '<div class="react-bar" role="group" aria-label="انتخاب واکنش">';
+    for (var i = 0; i < emojis.length; i++) {
+      html += '<button type="button" class="react-opt" data-act="react" data-id="' + m.id + '" data-emoji="' + emojis[i] + '" aria-label="واکنش ' + emojis[i] + '">' + emojis[i] + '</button>';
+    }
+    if (!reactMoreOpen) html += '<button type="button" class="react-more" data-act="react-more" data-id="' + m.id + '">بیشتر…</button>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderMessage(m) {
+    var mine = state && m.senderId === state.sessionId;
+    var who = mine
+      ? { name: state.me.name || 'شما', avatarId: state.me.avatarId, avatarUrl: state.me.avatarUrl }
+      : { name: m.senderName, avatarId: m.avatarId, avatarUrl: m.avatarUrl };
+    var name = who.name || 'کاربر';
+    var tone = toneFor(m);
+    var bubble = '';
+
+    if (m.type === 'text') {
+      bubble = '<div class="bubble tone-' + tone + '"><p class="msg-text">' + esc(m.text) + '</p></div>';
+    } else if (m.type === 'image' && m.mediaUrl) {
+      bubble = '<div class="photo-frame">' +
+        '<button type="button" class="photo-open" data-act="lightbox" data-id="' + m.id + '" aria-label="بزرگ کردن عکس">' +
+        '<img src="' + m.mediaUrl + '" alt="عکس ارسالی" loading="lazy"></button>' +
+        '<div class="badges">' +
+        '<span class="badge badge-compress">فشرده شد: ' + fmtSize(m.origBytes) + ' ← ' + fmtSize(m.newBytes) + '</span>' +
+        '<span class="badge badge-expiry js-expiry" data-expires="' + m.expiresAt + '">' + expiresLabel(m.expiresAt) + '</span>' +
+        '</div></div>';
+    } else if (m.type === 'image') {
+      bubble = '<div class="bubble tone-' + tone + '"><p class="msg-text">عکس (پاک شد)</p></div>';
+    } else if (m.type === 'voice') {
+      var isPlaying = playing.id === m.id;
+      var wf = (m.waveform && m.waveform.length) ? m.waveform : randWave(VOICE_BARS, 7);
+      var bars = '';
+      for (var i = 0; i < wf.length; i++) bars += '<i class="bar" style="--h:' + wf[i] + '%;--i:' + i + '"></i>';
+      bubble = '<div class="bubble tone-' + tone + ' voice-bubble' + (isPlaying ? ' playing' : '') + '">' +
+        '<button type="button" class="play-btn' + (isPlaying ? ' is-playing' : '') + '" data-act="voice" data-id="' + m.id + '" aria-label="' + (isPlaying ? 'توقف پخش' : 'پخش پیام صوتی') + '">' + (isPlaying ? ICON_PAUSE : ICON_PLAY) + '</button>' +
+        '<div class="waveform" aria-hidden="true">' + bars + '</div>' +
+        '<span class="voice-dur">' + formatDuration(m.durationSec) + '</span></div>' +
+        '<div class="badges">' +
+        '<span class="badge badge-voice" title="حجم پیام صوتی">~' + fmtSize(m.bytes) + '</span>' +
+        '<span class="badge badge-expiry js-expiry" data-expires="' + m.expiresAt + '">' + expiresLabel(m.expiresAt) + '</span>' +
+        '</div>';
+    }
+
+    var chips = reactionChipsHtml(m);
+    var foot = '<div class="msg-foot">' +
+      '<button type="button" class="react-add" data-act="react-open" data-id="' + m.id + '" aria-label="افزودن واکنش">🙂<span class="plus">+</span></button>' +
+      (chips ? '<div class="reactions">' + chips + '</div>' : '') +
+      '</div>';
+    var bar = (openReactFor === m.id) ? reactBarHtml(m) : '';
+
+    return '<article class="msg ' + (mine ? 'self' : 'other') + '" data-id="' + m.id + '" data-tone="' + tone + '">' +
+      '<div class="msg-avatar">' + avatarHtml(who, 38, name) + '</div>' +
+      '<div class="msg-body">' +
+      '<div class="msg-head"><span class="msg-name">' + esc(name) + '</span><span class="msg-time">' + timeShort(m.createdAt) + '</span></div>' +
+      bubble + foot + bar +
+      '</div></article>';
+  }
+
+  function buildFeedHtml() {
+    var html = '<div class="demo-chips">' +
+      '<button type="button" class="chip-btn" data-act="test-sound">📡 تست صدای رادیو</button>' +
+      '<button type="button" class="chip-btn" data-act="demo-reply">✨ پیام آزمایشی</button>' +
+      '</div>';
+    for (var i = 0; i < state.messages.length; i++) html += renderMessage(state.messages[i]);
+    return html;
+  }
+  function renderFeed(toBottom) {
+    var feed = $('#feed');
+    if (!feed) return;
+    var prev = feed.scrollTop;
+    feed.innerHTML = buildFeedHtml();
+    if (toBottom) feed.scrollTop = feed.scrollHeight;
+    else feed.scrollTop = prev;
+  }
+  function renderFeedLoading() {
+    var feed = $('#feed');
+    if (feed) feed.innerHTML = '<div class="feed-loading"><div class="spin">📻</div><div>رادیو داره روشن می‌شه…</div></div>';
+  }
+
+  function updateMuteUI() {
+    if (!state) return;
+    var m = !!state.muted;
+    var btn = $('#btnMute');
+    if (btn) {
+      btn.innerHTML = m ? ICON_VOL_OFF : ICON_VOL_ON;
+      btn.setAttribute('aria-pressed', m ? 'true' : 'false');
+      btn.setAttribute('aria-label', m ? 'صدای رادیو خاموش است؛ برای وصل بزن' : 'صدای رادیو روشن است؛ برای قطع بزن');
+    }
+    var dock = $('#dockMute');
+    if (dock) {
+      dock.classList.toggle('is-muted', m);
+      dock.setAttribute('aria-pressed', m ? 'true' : 'false');
+      var ico = dock.querySelector('.dock-ico'); if (ico) ico.innerHTML = m ? ICON_VOL_OFF : ICON_VOL_ON;
+      var txt = dock.querySelector('.dock-txt'); if (txt) txt.textContent = m ? 'بی‌صدا' : 'صدا روشن';
+    }
+  }
+  function setMuted(v, quiet) {
+    state.muted = !!v;
+    RadioFX.setMuted(state.muted);
+    saveState();
+    updateMuteUI();
+    if (!quiet) showToast(state.muted ? 'صدای رادیو قطع شد 🔇' : 'صدای رادیو وصل شد 🔊');
+  }
+
+  function renderHeader() {
+    $('#groupTitle').textContent = state.room.name || 'واکی تاکی فان تایم';
+    var approved = approvedMembers();
+    var online = 0;
+    for (var i = 0; i < approved.length; i++) {
+      if (approved[i].id === 'me' || approved[i].online) online++;
+    }
+    $('#onlineLabel').textContent = fa(online) + ' آنلاین';
+
+    var others = otherApprovedMembers();
+    var stack = '';
+    for (var j = 0; j < others.length; j++) {
+      var mem = others[j];
+      stack += '<span class="stack-av" title="' + esc(mem.name) + '">' + avatarHtml(mem, 28, mem.name) + '</span>';
+    }
+    var ms = $('#btnMembers');
+    ms.innerHTML = stack;
+    ms.setAttribute('aria-label', 'اعضای گروه: ' + others.map(function (x) { return x.name; }).join('، '));
+
+    $('#btnProfile').innerHTML = avatarHtml({ name: state.me.name, avatarId: state.me.avatarId, avatarUrl: state.me.avatarUrl }, 38, state.me.name || 'شما');
+    updateMuteUI();
+  }
+
+  function applyTheme() {
+    var dark = state.theme === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#1E1A2E' : '#FB7185');
+    var chk = $('#themeChk');
+    if (chk) chk.checked = dark;
+  }
+
+  /* ---------------- demo photo (canvas, no external files) ---------------- */
+  function rrect(ctx, x0, y0, w, h, r) {
+    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, y0);
+    ctx.lineTo(x0 + w - r, y0); ctx.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+    ctx.lineTo(x0 + w, y0 + h - r); ctx.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+    ctx.lineTo(x0 + r, y0 + h); ctx.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+    ctx.lineTo(x0, y0 + r); ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+    ctx.closePath();
+  }
+  function drawCloud(x, cx, cy, s, fill) {
+    x.fillStyle = fill;
+    var parts = [[-60, 10, 42], [-20, -16, 52], [34, -6, 46], [72, 14, 34], [8, 20, 42]];
+    for (var i = 0; i < parts.length; i++) {
+      x.beginPath(); x.arc(cx + parts[i][0] * s, cy + parts[i][1] * s, parts[i][2] * s, 0, Math.PI * 2); x.fill();
+    }
+  }
+  function drawSparkle(x, cx, cy, r, fill) {
+    x.fillStyle = fill; x.beginPath();
+    x.moveTo(cx, cy - r); x.quadraticCurveTo(cx, cy, cx + r, cy); x.quadraticCurveTo(cx, cy, cx, cy + r);
+    x.quadraticCurveTo(cx, cy, cx - r, cy); x.quadraticCurveTo(cx, cy, cx, cy - r); x.fill();
+  }
+  function drawRadioArt(x, cx, cy, s) {
+    var bw = 300 * s, bh = 330 * s;
+    x.save();
+    x.translate(cx + bw * 0.28, cy - bh / 2 - 6 * s); x.rotate(0.32);
+    x.fillStyle = '#8B7CF6'; rrect(x, -13 * s, -150 * s, 26 * s, 170 * s, 13 * s); x.fill();
+    x.beginPath(); x.arc(0, -160 * s, 26 * s, 0, Math.PI * 2); x.fillStyle = '#FCD34D'; x.fill();
+    x.lineWidth = 7 * s; x.strokeStyle = '#E9B93A'; x.stroke();
+    x.restore();
+
+    rrect(x, cx - bw / 2, cy - bh / 2 + 8 * s, bw, bh, 70 * s); x.fillStyle = '#FB7185'; x.fill();
+    x.lineWidth = 12 * s; x.strokeStyle = '#E5576F'; x.stroke();
+
+    var sw = bw * 0.66, sh = bh * 0.42;
+    rrect(x, cx - sw / 2, cy - bh / 2 + 42 * s, sw, sh, 34 * s); x.fillStyle = '#FEF3C7'; x.fill();
+    x.lineWidth = 9 * s; x.strokeStyle = '#F2C94C'; x.stroke();
+
+    var micTop = cy - bh / 2 + 62 * s;
+    x.fillStyle = '#FB7185'; rrect(x, cx - 22 * s, micTop, 44 * s, 72 * s, 22 * s); x.fill();
+    x.lineWidth = 11 * s; x.strokeStyle = '#FB7185'; x.lineCap = 'round';
+    x.beginPath(); x.arc(cx, micTop + 42 * s, 42 * s, 0.08 * Math.PI, 0.92 * Math.PI); x.stroke();
+    x.beginPath(); x.moveTo(cx, micTop + 84 * s); x.lineTo(cx, micTop + 110 * s); x.stroke();
+    x.beginPath(); x.moveTo(cx - 22 * s, micTop + 110 * s); x.lineTo(cx + 22 * s, micTop + 110 * s); x.stroke();
+
+    for (var i = -2; i <= 2; i++) { x.beginPath(); x.arc(cx + i * 40 * s, cy + bh / 2 - 74 * s, 11 * s, 0, Math.PI * 2); x.fillStyle = '#FFD1D9'; x.fill(); }
+    rrect(x, cx - bw * 0.28, cy + bh / 2 - 52 * s, bw * 0.56, 22 * s, 11 * s); x.fillStyle = '#FFD1D9'; x.fill();
+
+    [1, -1].forEach(function (dir) {
+      x.strokeStyle = dir > 0 ? 'rgba(52,211,153,.9)' : 'rgba(167,139,250,.9)';
+      x.lineWidth = 14 * s; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(cx + dir * (bw / 2 + 26 * s), cy - 46 * s);
+      x.quadraticCurveTo(cx + dir * (bw / 2 + 82 * s), cy + 8 * s, cx + dir * (bw / 2 + 26 * s), cy + 62 * s); x.stroke();
+      x.beginPath(); x.moveTo(cx + dir * (bw / 2 + 54 * s), cy - 16 * s);
+      x.quadraticCurveTo(cx + dir * (bw / 2 + 82 * s), cy + 8 * s, cx + dir * (bw / 2 + 54 * s), cy + 34 * s); x.stroke();
+    });
+  }
+  function drawCupArt(x, cx, cy, s) {
+    x.fillStyle = 'rgba(167,139,250,.32)'; x.beginPath(); x.ellipse(cx, cy + 130 * s, 150 * s, 26 * s, 0, 0, Math.PI * 2); x.fill();
+    x.lineWidth = 20 * s; x.strokeStyle = '#FFFFFF'; x.beginPath(); x.arc(cx + 92 * s, cy, 46 * s, -Math.PI / 2.4, Math.PI / 2.4); x.stroke();
+    rrect(x, cx - 110 * s, cy - 110 * s, 200 * s, 226 * s, 34 * s); x.fillStyle = '#FFFFFF'; x.fill();
+    x.lineWidth = 9 * s; x.strokeStyle = '#E9B93A'; x.stroke();
+    rrect(x, cx - 100 * s, cy - 12 * s, 180 * s, 42 * s, 12 * s); x.fillStyle = '#FCD34D'; x.fill();
+    rrect(x, cx - 122 * s, cy - 138 * s, 224 * s, 36 * s, 18 * s); x.fillStyle = '#FB7185'; x.fill();
+    x.strokeStyle = '#C9B8F7'; x.lineWidth = 12 * s; x.lineCap = 'round';
+    [-40, 0, 40].forEach(function (dx) {
+      x.beginPath(); x.moveTo(cx + dx * s, cy - 162 * s);
+      x.quadraticCurveTo(cx + (dx - 18) * s, cy - 192 * s, cx + dx * s, cy - 216 * s); x.stroke();
+    });
+  }
+  function makeDemoPhoto() {
+    return new Promise(function (resolve) {
+      function run() {
+        try {
+          var W = 1200, H = 900;
+          var c = document.createElement('canvas'); c.width = W; c.height = H;
+          var x = c.getContext('2d');
+          var g = x.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#EDE9FE'); g.addColorStop(0.5, '#FFF4E0'); g.addColorStop(1, '#FFE4E6');
+          x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+          /* sun */
+          x.fillStyle = '#FCD34D'; x.beginPath(); x.arc(205, 170, 84, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = 'rgba(252,211,77,.6)'; x.lineWidth = 13; x.lineCap = 'round';
+          for (var i = 0; i < 12; i++) {
+            var a = i * Math.PI / 6;
+            x.beginPath(); x.moveTo(205 + Math.cos(a) * 112, 170 + Math.sin(a) * 112);
+            x.lineTo(205 + Math.cos(a) * 142, 170 + Math.sin(a) * 142); x.stroke();
+          }
+          drawCloud(x, 880, 150, 1.1, '#FFFFFF');
+          drawCloud(x, 1080, 280, 0.72, '#FFFFFF');
+
+          /* hills + ground */
+          x.fillStyle = '#A7F3D0'; x.beginPath(); x.ellipse(330, H + 150, 780, 360, 0, 0, Math.PI * 2); x.fill();
+          x.fillStyle = '#6EE7B7'; x.beginPath(); x.ellipse(980, H + 230, 740, 400, 0, 0, Math.PI * 2); x.fill();
+          x.fillStyle = '#D1FAE5'; x.fillRect(0, 748, W, 152);
+
+          drawRadioArt(x, 420, 545, 1.02);
+          drawCupArt(x, 890, 585, 0.95);
+
+          drawSparkle(x, 1090, 500, 28, '#FB7185');
+          drawSparkle(x, 150, 520, 22, '#A78BFA');
+          drawSparkle(x, 720, 210, 24, '#36D399');
+          drawSparkle(x, 660, 620, 18, '#FCD34D');
+
+          /* banner */
+          rrect(x, 290, 776, 620, 92, 34); x.fillStyle = 'rgba(61,53,87,.10)'; x.fill();
+          rrect(x, 290, 768, 620, 92, 34); x.fillStyle = '#FFFFFF'; x.fill();
+          x.lineWidth = 6; x.strokeStyle = '#FBC6CE'; x.stroke();
+          x.font = '800 50px Vazirmatn, Tahoma, sans-serif';
+          x.textAlign = 'center'; x.textBaseline = 'middle';
+          x.fillStyle = '#5B3FB5';
+          try { x.fillText('قرارمون بعد از کار! ☕', 600, 817); } catch (e) {}
+
+          /* frame */
+          x.strokeStyle = '#FFFFFF'; x.lineWidth = 26; x.strokeRect(13, 13, W - 26, H - 26);
+
+          /* soft grain so the “original” is realistically heavy before compression */
+          try {
+            var idata = x.getImageData(0, 0, W, H); var d = idata.data;
+            for (var p = 0; p < d.length; p += 4) {
+              var n = (Math.random() * 30 - 15) | 0;
+              d[p] = clamp255(d[p] + n); d[p + 1] = clamp255(d[p + 1] + n); d[p + 2] = clamp255(d[p + 2] + n);
+            }
+            x.putImageData(idata, 0, 0);
+          } catch (e) {}
+
+          canvasToBlob(c, 'image/png').then(function (origBlob) {
+            var scale = Math.min(1, MAX_SIDE / Math.max(W, H));
+            var out = document.createElement('canvas'); out.width = Math.round(W * scale); out.height = Math.round(H * scale);
+            var ox = out.getContext('2d'); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high';
+            ox.drawImage(c, 0, 0, out.width, out.height);
+            canvasToBlobAuto(out, PHOTO_QUALITY).then(function (res) {
+              if (!res.blob) { resolve(null); return; }
+              blobToDataUrl(res.blob).then(function (dataUrl) {
+                resolve({ dataUrl: dataUrl, mime: res.mime, origBytes: origBlob ? origBlob.size : 0, newBytes: res.blob.size, width: out.width, height: out.height });
+              }).catch(function () { resolve(null); });
+            }).catch(function () { resolve(null); });
+          }).catch(function () { resolve(null); });
+        } catch (e) { resolve(null); }
+      }
+      var ready = false;
+      try {
+        if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+          document.fonts.ready.then(function () { if (!ready) { ready = true; run(); } }).catch(function () { if (!ready) { ready = true; run(); } });
+          setTimeout(function () { if (!ready) { ready = true; run(); } }, 900);
+        } else run();
+      } catch (e) { run(); }
+    });
+  }
+
+  /* ---------------- demo seed ---------------- */
+  function seedDemo(st) {
+    var now = Date.now();
+    var sara = memberById('u-sara'), omid = memberById('u-omid'), nima = memberById('u-nima');
+    function from(mem, extra) {
+      var base = {
+        id: uid(), conversation_id: st.room.id, room_type: 'group',
+        senderId: mem.id, senderName: mem.name, avatarId: mem.avatarId, avatarUrl: null, tone: mem.tone,
+        type: 'text', text: '', mediaUrl: null, mime: null,
+        origBytes: null, newBytes: null, bytes: null, width: null, height: null,
+        durationSec: null, waveform: null, simulated: false,
+        reactions: {}
+      };
+      for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) base[k] = extra[k];
+      return base;
+    }
+    var owner = memberById('me');
+    var ownerSalt = randomSaltHex(), maryamSalt = randomSaltHex();
+    return Promise.all([makeDemoPhoto(), hashPin('1234', ownerSalt), hashPin('1234', maryamSalt)]).then(function (hashed) {
+      var photo = hashed[0];
+      if (owner) { owner.pinSalt = ownerSalt; owner.pinHash = hashed[1]; owner.failedPinAttempts = 0; owner.pinLockedUntil = null; }
+      if (!memberById('u-maryam')) {
+        st.members.push({
+          id: 'u-maryam', name: 'مریم', username: 'maryam', avatarId: 'headband', avatarUrl: null,
+          role: 'member', status: 'pending', tone: 'yellow', online: false,
+          requestedAt: now - 4 * 60000, joinedAt: now - 4 * 60000,
+          pinSalt: maryamSalt, pinHash: hashed[2], failedPinAttempts: 0, pinLockedUntil: null
+        });
+      }
+      var msgs = [];
+      msgs.push(from(sara, { type: 'text', text: 'سلام بچه‌ها! امروز بعد از کار برنامه‌ای داریم؟ ⏰', createdAt: now - 16 * 60000, reactions: { '❤️': ['u-omid', 'u-nima'] } }));
+      msgs.push(from(omid, { type: 'text', text: 'من پایه‌ام! اولش یه قهوه بزنیم ☕️', createdAt: now - 13 * 60000, reactions: { '😂': ['u-sara'], '👍': ['u-nima'] } }));
+      if (photo && photo.dataUrl) {
+        msgs.push(from(sara, {
+          type: 'image', mediaUrl: photo.dataUrl, mime: photo.mime,
+          origBytes: photo.origBytes, newBytes: photo.newBytes, width: photo.width, height: photo.height,
+          createdAt: now - 10 * 60000, expiresAt: now - 10 * 60000 + PHOTO_TTL, reactions: { '🔥': ['u-omid'] }
+        }));
+      }
+      msgs.push(from(nima, {
+        type: 'voice', mediaUrl: null, mime: 'audio/webm;codecs=opus',
+        bytes: Math.round(14 * VOICE_BPS / 8), durationSec: 14, waveform: randWave(VOICE_BARS, 417), simulated: true,
+        createdAt: now - 7 * 60000, expiresAt: now - 7 * 60000 + VOICE_TTL, reactions: { '😂': ['u-omid'] }
+      }));
+      msgs.push(from(omid, { type: 'text', text: 'رادیو روشن شد! هر کی رسید یه «کیششش» بزنه 📻', createdAt: now - 5 * 60000, reactions: { '😂': ['u-sara', 'u-nima'] } }));
+      msgs.push(from(sara, { type: 'text', text: 'باشه پس قرارمون ساعت ۵! اون عکس هم دو روز بعد خودش حذف می‌شه ✨', createdAt: now - 2 * 60000, reactions: { '👍': ['u-omid'] } }));
+      st.messages = msgs;
+      return st;
+    });
+  }
+
+  /* ---------------- messages ---------------- */
+  function pushMessage(partial) {
+    if (!isApprovedSession()) return null;
+    var base = {
+      id: uid(), conversation_id: state.room.id, room_type: 'group',
+      senderId: state.sessionId, senderName: state.me.name || 'شما', avatarId: state.me.avatarId, avatarUrl: state.me.avatarUrl, tone: 'coral',
+      type: 'text', text: '', mediaUrl: null, mime: null,
+      origBytes: null, newBytes: null, bytes: null, width: null, height: null,
+      durationSec: null, waveform: null, simulated: false,
+      createdAt: Date.now(), expiresAt: null, reactions: {}
+    };
+    for (var k in partial) if (Object.prototype.hasOwnProperty.call(partial, k)) base[k] = partial[k];
+    if (base.senderId !== state.sessionId) {
+      var mem = memberById(base.senderId);
+      if (mem) { base.senderName = mem.name; base.avatarId = mem.avatarId; base.tone = mem.tone; }
+      base.avatarUrl = null;
+    }
+    state.messages.push(base);
+    if (state.messages.length > MAX_MESSAGES) state.messages = state.messages.slice(-MAX_MESSAGES);
+    saveState();
+    openReactFor = null; reactMoreOpen = false;
+    renderFeed(true);
+    return base;
+  }
+
+  function toggleReaction(id, emoji) {
+    if (!isApprovedSession()) return;
+    var m = byId(id);
+    if (!m || !emoji) return;
+    if (!m.reactions) m.reactions = {};
+    var arr = m.reactions[emoji] || [];
+    var idx = arr.indexOf('me');
+    var adding = idx < 0;
+    var target = document.querySelector('.msg[data-id="' + id + '"] .bubble, .msg[data-id="' + id + '"] .photo-frame');
+    var rect = target ? target.getBoundingClientRect() : null;
+    if (adding) arr.push('me'); else arr.splice(idx, 1);
+    if (arr.length) m.reactions[emoji] = arr; else delete m.reactions[emoji];
+    if (openReactFor === id) { openReactFor = null; reactMoreOpen = false; }
+    saveState();
+    renderFeed(false);
+    if (adding && rect) spawnFloatEmoji(emoji, rect);
+  }
+  function spawnFloatEmoji(emoji, rect) {
+    var phone = $('#phone');
+    if (!phone) return;
+    var pr = phone.getBoundingClientRect();
+    var el = document.createElement('span');
+    el.className = 'float-emoji';
+    el.textContent = emoji;
+    el.style.left = (rect.left - pr.left + rect.width * 0.72) + 'px';
+    el.style.top = (rect.top - pr.top + 6) + 'px';
+    phone.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1150);
+  }
+
+  var DEMO_REPLIES = [
+    { who: 'u-sara', text: 'رسیدم! کیششش 📻' },
+    { who: 'u-omid', text: 'رادیو رو گرفتم، صدات واضحه! 👍' },
+    { who: 'u-nima', text: 'یه قهوه بیارم برات؟ ☕' },
+    { who: 'u-sara', text: 'دکمهٔ واکی‌تاکی رو نگه دار و حرف بزن، خیلی باحاله! 🎙️' },
+    { who: 'u-omid', text: 'شنیدم! بعد از کار همه پایه‌ایم ✨' }
+  ];
+  var replyIdx = 0;
+  function demoReply() {
+    RadioFX.ensure();
+    RadioFX.pttReceive();
+    var r = DEMO_REPLIES[replyIdx % DEMO_REPLIES.length];
+    replyIdx++;
+    setTimeout(function () {
+      pushMessage({ senderId: r.who, type: 'text', text: r.text, createdAt: Date.now(), expiresAt: null });
+    }, 450);
+  }
+
+  /* ---------------- voice playback ---------------- */
+  var playing = { id: null, audio: null, babble: null };
+
+  function setVoicePlayingUI(id, on) {
+    var el = document.querySelector('.msg[data-id="' + id + '"]');
+    if (!el) return;
+    var vb = el.querySelector('.voice-bubble'); if (vb) vb.classList.toggle('playing', on);
+    var pb = el.querySelector('.play-btn');
+    if (pb) {
+      pb.classList.toggle('is-playing', on);
+      pb.innerHTML = on ? ICON_PAUSE : ICON_PLAY;
+      pb.setAttribute('aria-label', on ? 'توقف پخش' : 'پخش پیام صوتی');
+    }
+  }
+  function stopVoice(playTail) {
+    if (playing.audio) {
+      try { playing.audio.onended = null; playing.audio.onerror = null; playing.audio.pause(); } catch (e) {}
+      playing.audio = null;
+    }
+    if (playing.babble) { try { playing.babble.stop(); } catch (e) {} playing.babble = null; }
+    var wasId = playing.id;
+    playing.id = null;
+    if (wasId) setVoicePlayingUI(wasId, false);
+    if (playTail) RadioFX.pttEnd();
+  }
+  function toggleVoice(id) {
+    var m = byId(id);
+    if (!m) return;
+    if (playing.id === id) { stopVoice(false); return; }
+    stopVoice(false);
+    playing.id = id;
+    setVoicePlayingUI(id, true);
+    var end = function () { if (playing.id === id) stopVoice(true); };
+    if (!m.simulated && m.mediaUrl) {
+      var a = new Audio(m.mediaUrl);
+      playing.audio = a;
+      a.onended = function () { if (playing.id === id) stopVoice(true); };
+      a.onerror = function () { if (playing.id === id) { playing.audio = null; playing.babble = RadioFX.playBabble(m.durationSec || 3, end); } };
+      var pr = null;
+      try { pr = a.play(); } catch (e) { pr = null; }
+      if (pr && pr.catch) {
+        pr.catch(function () {
+          if (playing.id !== id) return;
+          playing.audio = null;
+          playing.babble = RadioFX.playBabble(m.durationSec || 3, end);
+        });
+      }
+    } else {
+      playing.babble = RadioFX.playBabble(m.durationSec || 3, end);
+    }
+  }
+
+  /* ---------------- push-to-talk & mic recording ---------------- */
+  var ptt = {
+    active: false, mode: null, startAt: 0, elapsed: 0, tickTimer: null,
+    stream: null, recorder: null, chunks: [], mime: '', pointerType: 'touch',
+    pointerDownAt: 0, endToggleOnUp: false
+  };
+  var micState = 'unknown';
+
+  function stopStream(stream) {
+    if (!stream) return;
+    try { stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); } catch (e) {}
+  }
+  function pickAudioMime() {
+    if (!window.MediaRecorder) return '';
+    var list = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+    for (var i = 0; i < list.length; i++) {
+      try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+    }
+    return '';
+  }
+  function startRecorder(stream) {
+    try {
+      var mime = pickAudioMime();
+      var rec = null;
+      try {
+        var opts = { audioBitsPerSecond: VOICE_BPS };
+        if (mime) opts.mimeType = mime;
+        rec = new MediaRecorder(stream, opts);
+      } catch (e1) {
+        try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e2) { rec = null; }
+      }
+      if (!rec) { micState = 'denied'; stopStream(stream); return; }
+      ptt.recorder = rec;
+      ptt.chunks = [];
+      ptt.mime = rec.mimeType || mime || 'audio/webm';
+      rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) ptt.chunks.push(ev.data); };
+      rec.onstop = function () { onRecorderStop(); };
+      rec.start(250);
+      if (!ptt.active) { try { rec.stop(); } catch (e) {} }
+    } catch (e) { micState = 'denied'; ptt.recorder = null; }
+  }
+  function beginRecordingAttempt() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { micState = 'unsupported'; return; }
+    var constraints = {
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: { ideal: 1 } },
+      video: false
+    };
+    try {
+      navigator.mediaDevices.getUserMedia(constraints).then(function (stream) {
+        micState = 'granted';
+        if (!ptt.active) { stopStream(stream); return; }
+        ptt.stream = stream;
+        startRecorder(stream);
+      }).catch(function () {
+        micState = 'denied';
+      });
+    } catch (e) { micState = 'denied'; }
+  }
+  function onRecorderStop() {
+    var chunks = ptt.chunks.slice();
+    var mime = ptt.mime || 'audio/webm';
+    ptt.recorder = null; ptt.chunks = [];
+    stopStream(ptt.stream); ptt.stream = null;
+    var dur = ptt.elapsed / 1000;
+    if (dur < 0.35) return;
+    var type = mime.split(';')[0] || 'audio/webm';
+    var blob = chunks.length ? new Blob(chunks, { type: type }) : null;
+    if (blob && blob.size > 0) finalizeRecordedVoice(blob, dur);
+    else fallbackSimulatedVoice(dur);
+  }
+  function finalizeRecordedVoice(blob, dur) {
+    blobToDataUrl(blob).then(function (dataUrl) {
+      return waveformFromBlob(blob, VOICE_BARS).then(function (wave) {
+        var d = Math.max(0.5, Math.round(dur * 10) / 10);
+        pushMessage({
+          type: 'voice', mediaUrl: dataUrl, mime: blob.type || 'audio/webm',
+          bytes: blob.size, durationSec: d, waveform: wave,
+          expiresAt: Date.now() + VOICE_TTL, simulated: false
+        });
+        showToast('پیام صوتی ارسال شد (~' + fmtSize(blob.size) + ') 🎙️');
+      });
+    }).catch(function () { fallbackSimulatedVoice(dur); });
+  }
+  function fallbackSimulatedVoice(dur) {
+    dur = Math.max(1, Math.min(30, Math.round(dur || 2)));
+    var bytes = Math.round(dur * VOICE_BPS / 8);
+    pushMessage({
+      type: 'voice', mediaUrl: null, mime: 'audio/webm;codecs=opus',
+      bytes: bytes, durationSec: dur, waveform: randWave(VOICE_BARS, (Date.now() % 9973) + 3),
+      expiresAt: Date.now() + VOICE_TTL, simulated: true
+    });
+    showToast(micState === 'denied' || micState === 'unsupported' ? 'میکروفن در دسترس نبود؛ پیام صوتی شبیه‌سازی شد 🎙️' : 'پیام صوتی ارسال شد 🎙️');
+  }
+
+  function updatePttClock() {
+    var pill = $('#livePill');
+    if (!pill || pill.hidden) return;
+    var sec = Math.max(0, (performance.now() - ptt.startAt) / 1000);
+    var el = pill.querySelector('.live-time');
+    if (el) el.textContent = formatDuration(sec);
+  }
+  function updatePttUI() {
+    var zone = $('#pttZone'), label = $('#pttLabel'), pill = $('#livePill');
+    if (zone) zone.classList.toggle('active', ptt.active);
+    document.body.classList.toggle('has-live', ptt.active);
+    if (ptt.active) {
+      if (label) label.textContent = ptt.mode === 'toggle' ? 'در حال ضبط… برای پایان دوباره بزن' : 'در حال ضبط… ولش کن بفرسته 🎙️';
+      if (pill) pill.hidden = false;
+      updatePttClock();
+    } else {
+      if (label) label.textContent = 'نگه دار و حرف بزن';
+      if (pill) pill.hidden = true;
+    }
+  }
+  function startPTT() {
+    if (ptt.active) return;
+    if (!isApprovedSession()) return;
+    RadioFX.ensure();
+    ptt.active = true; ptt.mode = 'hold'; ptt.startAt = performance.now(); ptt.elapsed = 0; ptt.endToggleOnUp = false;
+    RadioFX.pttStart();
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+    updatePttUI();
+    clearInterval(ptt.tickTimer);
+    ptt.tickTimer = setInterval(function () { ptt.elapsed = performance.now() - ptt.startAt; updatePttClock(); }, 100);
+    beginRecordingAttempt();
+  }
+  function endPTT() {
+    if (!ptt.active) return;
+    ptt.elapsed = performance.now() - ptt.startAt;
+    ptt.active = false; ptt.mode = null;
+    clearInterval(ptt.tickTimer); ptt.tickTimer = null;
+    updatePttUI();
+    RadioFX.pttEnd();
+    if (ptt.elapsed < 350) {
+      if (ptt.recorder) {
+        try { ptt.recorder.onstop = function () { ptt.recorder = null; ptt.chunks = []; stopStream(ptt.stream); ptt.stream = null; }; ptt.recorder.stop(); }
+        catch (e) { stopStream(ptt.stream); ptt.stream = null; }
+      } else stopStream(ptt.stream);
+      ptt.stream = null;
+      showToast('برای ارسال، دکمه رو نگه دار و حرف بزن 🎙️');
+      return;
+    }
+    if (ptt.recorder && ptt.recorder.state && ptt.recorder.state !== 'inactive') {
+      try { ptt.recorder.stop(); }
+      catch (e) { ptt.recorder = null; stopStream(ptt.stream); ptt.stream = null; fallbackSimulatedVoice(ptt.elapsed / 1000); }
+    } else {
+      stopStream(ptt.stream); ptt.stream = null;
+      fallbackSimulatedVoice(ptt.elapsed / 1000);
+    }
+  }
+  function isTyping(el) {
+    if (!el) return false;
+    var tag = (el.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a' || !!el.isContentEditable;
+  }
+  function bindPTT() {
+    var btn = $('#pttBtn');
+    if (!btn) return;
+    btn.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      if (!ptt.active) {
+        ptt.pointerType = ev.pointerType || 'mouse';
+        ptt.pointerDownAt = performance.now();
+        try { if (btn.setPointerCapture) btn.setPointerCapture(ev.pointerId); } catch (e) {}
+        startPTT();
+      } else if (ptt.mode === 'toggle') {
+        ptt.endToggleOnUp = true;
+      }
+    });
+    btn.addEventListener('pointerup', function (ev) {
+      ev.preventDefault();
+      if (!ptt.active) return;
+      if (ptt.endToggleOnUp) { ptt.endToggleOnUp = false; endPTT(); return; }
+      var held = performance.now() - (ptt.pointerDownAt || ptt.startAt);
+      if (ptt.mode === 'hold' && held < 320 && ptt.pointerType === 'mouse') {
+        /* کلیک کوتاه ماوس → حالت ضبط با کلید (تا کلیک بعدی) */
+        ptt.mode = 'toggle';
+        updatePttUI();
+        return;
+      }
+      endPTT();
+    });
+    btn.addEventListener('pointercancel', function () { if (ptt.active) endPTT(); });
+    btn.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+    btn.addEventListener('click', function (ev) { ev.preventDefault(); });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.code === 'Space' && !ev.repeat && !isTyping(ev.target) && !ev.target.getAttribute) {
+        ev.preventDefault();
+        if (!ptt.active) startPTT();
+      }
+    });
+    document.addEventListener('keyup', function (ev) {
+      if (ev.code === 'Space' && !isTyping(ev.target)) {
+        ev.preventDefault();
+        if (ptt.active && ptt.mode === 'hold') endPTT();
+      }
+    });
+  }
+
+  /* ---------------- expiry cleanup ---------------- */
+  function updateExpiryBadges() {
+    var els = document.querySelectorAll('.js-expiry');
+    for (var i = 0; i < els.length; i++) {
+      var exp = Number(els[i].getAttribute('data-expires'));
+      if (!exp) continue;
+      els[i].textContent = expiresLabel(exp);
+    }
+  }
+  function cleanupExpired(silent) {
+    var now = Date.now();
+    var before = state.messages.length;
+    state.messages = state.messages.filter(function (m) { return !(m.expiresAt && m.expiresAt <= now); });
+    var removed = before - state.messages.length;
+    if (removed > 0) {
+      stopVoice(false);
+      if (!silent) showToast(fa(removed) + ' پیام منقضی‌شده خودکار حذف شد 🧹');
+    }
+    return removed;
+  }
+
+  /* ---------------- sheets ---------------- */
+  function openOverlay(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = false;
+  }
+  function closeOverlay(id) {
+    var el = document.getElementById(id);
+    if (el) el.hidden = true;
+  }
+  function openProfileSheet() {
+    var nm = $('#meName');
+    nm.value = state.me.name === 'شما' ? '' : (state.me.name || '');
+    nm.placeholder = 'شما';
+    renderProfilePreview();
+    renderAvatarGrid();
+    openOverlay('profileOverlay');
+  }
+  function renderProfilePreview() {
+    $('#profilePreview').innerHTML = avatarHtml({ name: state.me.name, avatarId: state.me.avatarId, avatarUrl: state.me.avatarUrl }, 88, state.me.name || 'شما');
+  }
+  function renderAvatarGrid() {
+    var grid = $('#avatarGrid');
+    var html = '';
+    for (var i = 0; i < AVATARS.length; i++) {
+      var a = AVATARS[i];
+      var active = (!state.me.avatarUrl && state.me.avatarId === a.id);
+      html += '<button type="button" class="avatar-pick' + (active ? ' active' : '') + '" data-avatar="' + a.id + '" aria-pressed="' + active + '" aria-label="' + esc(a.name) + '">' +
+        '<span class="avatar-pick-art" aria-hidden="true">' + avatarSvg(a.id, a.name) + '</span>' +
+        '<span class="avatar-pick-name">' + esc(a.name) + '</span>' + (active ? '<span class="avatar-check">✓</span>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+  function pickAvatar(id) {
+    state.me.avatarId = id;
+    state.me.avatarUrl = null;
+    saveState();
+    renderHeader();
+    renderFeed(false);
+    renderProfilePreview();
+    renderAvatarGrid();
+    var a = AVATARS.filter(function (x) { return x.id === id; })[0];
+    showToast('شخصیت «' + (a ? a.name : '') + '» انتخاب شد ✨');
+  }
+  function onNameInput() {
+    var v = ($('#meName').value || '').trim().slice(0, 24);
+    state.me.name = v || 'شما';
+    saveState();
+    renderHeader();
+    renderFeed(false);
+  }
+  function onAvatarPicked() {
+    var input = this;
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f) return;
+    if (!f.type || f.type.indexOf('image/') !== 0) { showToast('فقط عکس قبول می‌کنیم 📷'); return; }
+    showToast('عکس پروفایل داره آماده می‌شه… ⏳');
+    compressAvatarFile(f).then(function (res) {
+      state.me.avatarUrl = res.dataUrl;
+      state.me.avatarId = null;
+      saveState();
+      renderHeader();
+      renderFeed(false);
+      renderProfilePreview();
+      renderAvatarGrid();
+      showToast('عکس پروفایل ذخیره شد (' + fmtSize(res.newBytes) + ') ✅');
+    }).catch(function () {
+      showToast('این عکس باز نشد؛ یه عکس دیگه امتحان کن 📷');
+    });
+  }
+
+  function inviteLink() {
+    var code = state.room.inviteCode || 'K7M2QX';
+    var base;
+    try { base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : 'https://vaki-taki-funtime.app/'; }
+    catch (e) { base = 'https://vaki-taki-funtime.app/'; }
+    base = base.replace(/index\.html$/, '');
+    if (base.charAt(base.length - 1) !== '/') base += '/';
+    return base + '?invite=' + code;
+  }
+  function renderGroupSheet() {
+    $('#groupSheetTitle').textContent = state.room.name || 'واکی تاکی فان تایم';
+    var approved = approvedMembers();
+    $('#groupSub').textContent = 'گروه خصوصی • ' + fa(approved.length) + ' عضو';
+    $('#inviteLink').value = inviteLink();
+    $('#inviteCodeLabel').textContent = state.room.inviteCode;
+    $('#pinChk').checked = !!state.room.pinEnabled;
+    $('#pinInput').disabled = !state.room.pinEnabled;
+    $('#pinInput').value = state.room.pin || '';
+    $('#themeChk').checked = state.theme === 'dark';
+
+    var adminBtn = $('#btnAdmin'), badge = $('#pendingBadge');
+    if (adminBtn) adminBtn.hidden = !isAdminSession();
+    if (badge) {
+      var pc = pendingCount();
+      badge.textContent = fa(pc);
+      badge.hidden = pc <= 0;
+    }
+    var backBtn = $('#btnBackAdmin');
+    if (backBtn) backBtn.hidden = !(state.sessionId && state.sessionId !== 'me' && isApprovedSession());
+
+    var rows = '';
+    for (var i = 0; i < approved.length; i++) {
+      var m = approved[i];
+      var isOwner = m.role === 'owner' || m.id === 'me';
+      var isSelf = m.id === state.sessionId;
+      var onlineDot = (isOwner || m.online) ? ' on' : '';
+      rows += '<div class="member-row"><div class="m-av">' + avatarHtml(m, 36, m.name) + '<span class="m-dot' + onlineDot + '"></span></div>' +
+        '<div class="m-info"><span class="m-name">' + esc(m.name + (isSelf ? ' (شما)' : '')) + '</span><span class="m-handle" dir="ltr">@' + esc(m.username || '') + '</span></div>' +
+        '<span class="m-tag' + (isOwner ? ' owner' : '') + '">' + (isOwner ? 'مدیر' : 'عضو') + '</span></div>';
+    }
+    $('#membersList').innerHTML = rows;
+    renderNotifyUI();
+  }
+  function openGroupSheet() {
+    renderGroupSheet();
+    openOverlay('groupOverlay');
+  }
+  function copyInvite(inputEl, btn) {
+    var link = inviteLink();
+    var orig = btn.textContent;
+    function done(ok) {
+      btn.textContent = ok ? 'کپی شد ✓' : 'دستی کپی کن';
+      showToast(ok ? 'لینک دعوت کپی شد ✅' : 'لینک رو انتخاب کن و کپی بگیر');
+      setTimeout(function () { btn.textContent = orig; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(fallbackCopy()); });
+    } else done(fallbackCopy());
+    function fallbackCopy() {
+      try {
+        if (inputEl) { inputEl.focus(); inputEl.select(); }
+        return document.execCommand('copy');
+      } catch (e) { return false; }
+    }
+  }
+  function openLightbox(id) {
+    var m = byId(id);
+    if (!m || !m.mediaUrl) return;
+    $('#lightboxImg').src = m.mediaUrl;
+    $('#lightboxInfo').innerHTML = '<span>فشرده شد: ' + fmtSize(m.origBytes) + ' ← ' + fmtSize(m.newBytes) + '</span>' +
+      '<span class="js-expiry" data-expires="' + m.expiresAt + '">' + expiresLabel(m.expiresAt) + '</span>';
+    openOverlay('lightbox');
+  }
+
+  /* ---------------- v2: onboarding gate (join / sign-in) ---------------- */
+  function clearInviteParam() {
+    try {
+      if (location.search && /[?&]invite=/.test(location.search)) {
+        history.replaceState(null, '', location.pathname + location.hash);
+      }
+    } catch (e) {}
+  }
+  function setGateError(id, msg) {
+    var el = $('#' + id);
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; el.removeAttribute('data-kind'); return; }
+    el.setAttribute('data-kind', 'error');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function setJoinStatus(msg) { var el = $('#joinStatus'); if (el) el.textContent = msg || ''; }
+  function renderJoinAvatar() {
+    var grid = $('#joinAvatarGrid');
+    if (!grid) return;
+    var html = '';
+    for (var i = 0; i < AVATARS.length; i++) {
+      var a = AVATARS[i];
+      var active = (!joinDraft.avatarUrl && joinDraft.avatarId === a.id);
+      html += '<button type="button" class="avatar-pick' + (active ? ' active' : '') + '" data-join-avatar="' + a.id + '" aria-pressed="' + active + '" aria-label="' + esc(a.name) + '">' +
+        '<span class="avatar-pick-art" aria-hidden="true">' + avatarSvg(a.id, a.name) + '</span>' +
+        (active ? '<span class="avatar-check">✓</span>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+  }
+  function renderJoinPreview() {
+    var pv = $('#joinPreview');
+    if (!pv) return;
+    var nameEl = $('#joinName');
+    var nm = (nameEl && nameEl.value || '').trim() || 'کاربر';
+    pv.innerHTML = avatarHtml({ name: nm, avatarId: joinDraft.avatarId, avatarUrl: joinDraft.avatarUrl }, 58, 'پیش‌نمایش');
+  }
+  function renderJoinForm(opts) {
+    opts = opts || {};
+    joinDraft = { avatarId: 'beanie', avatarUrl: null };
+    $('#joinName').value = opts.name || '';
+    $('#joinUsername').value = opts.username ? normUsername(opts.username) : '';
+    $('#joinPin').value = '';
+    $('#joinPinConfirm').value = '';
+    setGateError('joinError', '');
+    setJoinStatus('');
+    renderJoinAvatar();
+    renderJoinPreview();
+  }
+  function showGate(mode, opts) {
+    opts = opts || {};
+    gateState.mode = mode;
+    if (opts.preview !== undefined) gateState.preview = !!opts.preview;
+    if (opts.inviteValid !== undefined) gateState.inviteValid = !!opts.inviteValid;
+    $('#phone').classList.add('is-gated');
+    $('#pendingScreen').hidden = true;
+    $('#gateScreen').hidden = false;
+    $('#gateJoin').hidden = mode !== 'join';
+    $('#gateSignin').hidden = mode !== 'signin';
+    $('#gateNotice').hidden = mode !== 'notice';
+    closeOverlay('profileOverlay'); closeOverlay('groupOverlay'); closeOverlay('adminOverlay'); closeOverlay('resetPinOverlay'); closeOverlay('lightbox');
+    if (mode === 'join') {
+      renderJoinForm(opts);
+      $('#btnGateBack').hidden = !gateState.preview;
+    } else if (mode === 'signin') {
+      stopSigninCooldownTimer();
+      if (opts.resetForm !== false) {
+        $('#signinUsername').value = opts.username ? normUsername(opts.username) : '';
+        $('#signinPin').value = '';
+        setGateError('signinError', '');
+      }
+      updateSigninCooldownUI();
+    } else if (mode === 'notice') {
+      $('#noticeIco').textContent = opts.ico || '⌛';
+      $('#noticeTitle').textContent = opts.title || '';
+      $('#noticeText').textContent = opts.text || '';
+      $('#btnNoticeSignin').hidden = !!opts.hideSignin;
+      $('#btnNoticeBack').hidden = !gateState.preview;
+    }
+    var sc = $('#gateScreen');
+    if (sc) { try { sc.scrollTop = 0; } catch (e) {} }
+  }
+  function hideGate() {
+    $('#gateScreen').hidden = true;
+    $('#pendingScreen').hidden = true;
+    $('#phone').classList.remove('is-gated');
+    gateState.mode = null;
+    stopSigninCooldownTimer();
+  }
+  function enterApp() {
+    $('#gateScreen').hidden = true;
+    $('#pendingScreen').hidden = true;
+    $('#phone').classList.remove('is-gated');
+    gateState.mode = null;
+    stopSigninCooldownTimer();
+    clearInviteParam();
+    var m = currentMember();
+    if (m) applySessionProfile(m);
+    applyTheme();
+    RadioFX.setMuted(!!state.muted);
+    renderHeader();
+    renderFeed(true);
+    renderGroupSheet();
+  }
+  function evaluateInviteFromURL() {
+    var q = null;
+    try { q = new URLSearchParams(location.search || ''); } catch (e) {}
+    if (!q) return false;
+    var inv = q.get('invite');
+    if (!inv) return false;
+    var preview = isApprovedSession();
+    var code = String(inv || '').trim().toUpperCase();
+    var active = String(state.room.inviteCode || '').toUpperCase();
+    if (code !== active) {
+      showGate('notice', { ico: '⌛', title: 'این لینک دعوت منقضی شده!', text: 'این لینک قدیمیه؛ از ادمین لینک دعوت جدید بگیر.', preview: preview, inviteValid: false });
+      return true;
+    }
+    if (state.room.joinLocked) {
+      showGate('notice', { ico: '🔒', title: 'عضویت جدید فعلاً توسط ادمین بسته شده است', text: 'ادمین فعلاً عضویت جدید رو قفل کرده. بعداً دوباره امتحان کن.', preview: preview, inviteValid: false });
+      return true;
+    }
+    showGate('join', { preview: preview, inviteValid: true });
+    return true;
+  }
+  function onJoinAvatarPicked() {
+    var input = this;
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f) return;
+    if (!f.type || f.type.indexOf('image/') !== 0) { setJoinStatus('فقط عکس قبول می‌کنیم 📷'); return; }
+    setJoinStatus('عکس داره آماده می‌شه… ⏳');
+    compressAvatarFile(f).then(function (res) {
+      joinDraft.avatarUrl = res.dataUrl;
+      joinDraft.avatarId = null;
+      renderJoinAvatar();
+      renderJoinPreview();
+      setJoinStatus('عکس پروفایل آماده شد (' + fmtSize(res.newBytes) + ') ✅');
+    }).catch(function () {
+      setJoinStatus('این عکس باز نشد؛ یه عکس دیگه امتحان کن 📷');
+    });
+  }
+  function onJoinSubmit(ev) {
+    ev.preventDefault();
+    var name = ($('#joinName').value || '').trim().slice(0, 24);
+    var uname = normUsername($('#joinUsername').value);
+    var pin1 = cleanPin($('#joinPin').value);
+    var pin2 = cleanPin($('#joinPinConfirm').value);
+    if (!name) return setGateError('joinError', 'نام نمایشی رو بنویس');
+    if (!USERNAME_RE.test(uname)) return setGateError('joinError', 'نام کاربری باید ۳ تا ۲۰ کاراکتر و فقط حروف انگلیسی کوچک، عدد، _ یا . باشد');
+    if (memberByUsername(uname)) return setGateError('joinError', 'این نام کاربری (@' + uname + ') قبلاً گرفته شده؛ یه نام کاربری دیگه انتخاب کن');
+    if (!/^[0-9]{4,6}$/.test(pin1)) return setGateError('joinError', 'رمز شخصی باید ۴ تا ۶ رقم باشد');
+    if (pin1 !== pin2) return setGateError('joinError', 'رمز شخصی و تکرارش یکی نیستند');
+    setGateError('joinError', '');
+    $('#joinPin').value = '';
+    $('#joinPinConfirm').value = '';
+    var btn = $('#btnJoinSubmit');
+    btn.disabled = true;
+    var salt = randomSaltHex();
+    hashPin(pin1, salt).then(function (h) {
+      var now = Date.now();
+      var member = {
+        id: 'u-' + uid().slice(0, 8),
+        name: name, username: uname,
+        avatarId: joinDraft.avatarUrl ? null : (joinDraft.avatarId || 'beanie'),
+        avatarUrl: joinDraft.avatarUrl || null,
+        role: 'member', status: 'pending', tone: TONES[state.members.length % TONES.length], online: false,
+        requestedAt: now, joinedAt: now,
+        pinSalt: salt, pinHash: h, failedPinAttempts: 0, pinLockedUntil: null,
+        demoFromAdmin: !!gateState.preview
+      };
+      state.members.push(member);
+      state.sessionId = member.id;
+      applySessionProfile(member);
+      saveState();
+      try { if (location.search) history.replaceState(null, '', location.pathname); } catch (e) {}
+      btn.disabled = false;
+      showPendingScreen();
+    });
+  }
+  function showPendingScreen() {
+    var m = currentMember();
+    if (!m || m.status !== 'pending') {
+      if (m && m.status === 'approved') enterApp();
+      else showGate('signin', { inviteValid: false });
+      return;
+    }
+    stopVoice(false);
+    $('#gateScreen').hidden = true;
+    $('#pendingScreen').hidden = false;
+    $('#phone').classList.add('is-gated');
+    closeOverlay('profileOverlay'); closeOverlay('groupOverlay'); closeOverlay('adminOverlay'); closeOverlay('resetPinOverlay'); closeOverlay('lightbox');
+    $('#feed').innerHTML = '';
+    $('#pendingMe').innerHTML = '<div class="pending-av">' + avatarHtml(m, 52, m.name) + '</div>' +
+      '<div class="pending-me-text"><b>' + esc(m.name) + '</b><span class="m-handle" dir="ltr">@' + esc(m.username) + '</span></div>';
+    var chk = $('#btnPendingCheck');
+    if (chk) chk.textContent = '🔄 بررسی دوباره';
+    $('#btnPendingBackAdmin').hidden = !m.demoFromAdmin;
+  }
+  function backToAdminDemo() {
+    var owner = memberById('me');
+    if (!owner) return;
+    closeOverlay('profileOverlay');
+    closeOverlay('groupOverlay');
+    closeOverlay('adminOverlay');
+    closeOverlay('resetPinOverlay');
+    closeOverlay('lightbox');
+    state.sessionId = 'me';
+    applySessionProfile(owner);
+    saveState();
+    enterApp();
+    showToast('به حالت مدیر برگشتی 🛡️');
+  }
+  function checkPendingStatus() {
+    var m = currentMember();
+    if (!m) { showGate('signin', { inviteValid: false }); return; }
+    if (m.status === 'approved') {
+      enterApp();
+      showToast('تأیید شدی! خوش اومدی ' + m.name + ' 🎉');
+      return;
+    }
+    if (m.status === 'rejected') {
+      showGate('notice', { ico: '❌', title: 'درخواست عضویتت رد شد', text: 'ادمین درخواستت رو رد کرده. می‌تونی با لینک دعوت جدید دوباره درخواست بدی.', preview: false, inviteValid: false });
+      return;
+    }
+    if (m.status === 'removed') {
+      showGate('notice', { ico: '🚫', title: 'عضویتت حذف شده', text: 'دیگه عضو این گروه نیستی.', preview: false, inviteValid: false });
+      return;
+    }
+    var b = $('#btnPendingCheck');
+    if (b) {
+      b.textContent = 'هنوز در انتظار تأییدیم ⏳';
+      setTimeout(function () { if (b) b.textContent = '🔄 بررسی دوباره'; }, 1500);
+    }
+  }
+
+  /* ---------------- v2: sign-in + PIN cooldown ---------------- */
+  function stopSigninCooldownTimer() {
+    if (signinTimer) { clearInterval(signinTimer); signinTimer = null; }
+  }
+  function signinLockedLeft(m) {
+    if (!m || !m.pinLockedUntil) return 0;
+    var d = m.pinLockedUntil - Date.now();
+    return d > 0 ? d : 0;
+  }
+  function updateSigninCooldownUI() {
+    var uEl = $('#signinUsername'), btn = $('#btnSigninSubmit'), err = $('#signinError');
+    if (!uEl || !btn || !err) return;
+    var m = memberByUsername(uEl.value);
+    var left = signinLockedLeft(m);
+    if (left > 0) {
+      var sec = Math.ceil(left / 1000);
+      btn.disabled = true;
+      err.hidden = false;
+      err.setAttribute('data-kind', 'lock');
+      err.innerHTML = 'به‌خاطر تلاش‌های زیاد، ورود موقتاً قفل شده. <b id="signinCooldown">' + fa(sec) + '</b> ثانیه صبر کن.';
+      if (!signinTimer) signinTimer = setInterval(function () { updateSigninCooldownUI(); }, 1000);
+    } else {
+      btn.disabled = false;
+      stopSigninCooldownTimer();
+      if (m && m.pinLockedUntil) { m.pinLockedUntil = null; m.failedPinAttempts = 0; saveState(); }
+      if (err.getAttribute('data-kind') === 'lock') { err.hidden = true; err.textContent = ''; err.removeAttribute('data-kind'); }
+    }
+  }
+  function signinError(msg) {
+    setGateError('signinError', msg);
+    var b = $('#btnSigninSubmit');
+    if (b) b.disabled = false;
+  }
+  function onSigninSubmit(ev) {
+    ev.preventDefault();
+    var u = normUsername($('#signinUsername').value);
+    var pin = cleanPin($('#signinPin').value);
+    if (!u) return signinError('نام کاربری رو بنویس');
+    if (!/^[0-9]{4,6}$/.test(pin)) return signinError('رمز شخصی باید ۴ تا ۶ رقم باشد');
+    var m = memberByUsername(u);
+    if (!m) return signinError('نام کاربری یا رمز اشتباهه');
+    if (signinLockedLeft(m) > 0) { updateSigninCooldownUI(); return; }
+    if (!m.pinHash || !m.pinSalt) return signinError('برای این عضو رمزی ثبت نشده؛ از ادمین بخواه رمز جدید بذاره');
+    var btn = $('#btnSigninSubmit');
+    btn.disabled = true;
+    verifyPinHash(pin, m.pinSalt, m.pinHash).then(function (ok) {
+      if (!ok) {
+        m.failedPinAttempts = (m.failedPinAttempts || 0) + 1;
+        $('#signinPin').value = '';
+        if (m.failedPinAttempts >= PIN_MAX_ATTEMPTS) {
+          m.failedPinAttempts = 0;
+          m.pinLockedUntil = Date.now() + PIN_LOCK_MS;
+          saveState();
+          updateSigninCooldownUI();
+          return;
+        }
+        saveState();
+        btn.disabled = false;
+        var leftTries = PIN_MAX_ATTEMPTS - m.failedPinAttempts;
+        $('#signinError').hidden = false;
+        $('#signinError').setAttribute('data-kind', 'error');
+        $('#signinError').textContent = 'نام کاربری یا رمز اشتباهه (' + fa(leftTries) + ' تلاش مونده)';
+        try { $('#signinPin').focus(); } catch (e) {}
+        return;
+      }
+      m.failedPinAttempts = 0;
+      m.pinLockedUntil = null;
+      $('#signinPin').value = '';
+      if (m.status === 'pending') {
+        state.sessionId = m.id;
+        applySessionProfile(m);
+        saveState();
+        showPendingScreen();
+        return;
+      }
+      if (m.status === 'rejected') { saveState(); return signinError('درخواست عضویتت رد شده است'); }
+      if (m.status === 'removed') { saveState(); return signinError('عضویتت در گروه حذف شده است'); }
+      state.sessionId = m.id;
+      applySessionProfile(m);
+      saveState();
+      enterApp();
+      showToast('خوش برگشتی، ' + m.name + '! 👋');
+    });
+  }
+  function logoutSession() {
+    try { syncCurrentProfileToMember(); } catch (e) {}
+    state.sessionId = null;
+    saveState();
+    closeOverlay('profileOverlay'); closeOverlay('groupOverlay'); closeOverlay('adminOverlay'); closeOverlay('resetPinOverlay');
+    stopVoice(false);
+    $('#feed').innerHTML = '';
+    showGate('signin', { inviteValid: false, preview: false });
+  }
+
+  /* ---------------- v2: admin panel ---------------- */
+  function timeAgoFa(ts) {
+    if (!ts) return '';
+    var diff = Math.max(0, Date.now() - ts);
+    var mins = Math.floor(diff / 60000);
+    if (mins < 1) return 'همین الان';
+    if (mins < 60) return fa(mins) + ' دقیقه پیش';
+    var hrs = Math.floor(mins / 60);
+    if (hrs < 24) return fa(hrs) + ' ساعت پیش';
+    return fa(Math.floor(hrs / 24)) + ' روز پیش';
+  }
+  function adminFlash(msg) {
+    var el = $('#adminMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function renderAdminSheet() {
+    if (!isAdminSession()) { closeOverlay('adminOverlay'); return; }
+    var pend = pendingRequests();
+    $('#pendingCountPill').textContent = fa(pend.length);
+    var pl = '';
+    if (!pend.length) {
+      pl = '<div class="empty-note">درخواست جدیدی نیست ✨</div>';
+    } else {
+      for (var i = 0; i < pend.length; i++) {
+        var pm = pend[i];
+        pl += '<div class="pending-card" data-id="' + esc(pm.id) + '" data-username="' + esc(pm.username) + '">' +
+          '<div class="p-av">' + avatarHtml(pm, 42, pm.name) + '</div>' +
+          '<div class="p-info"><b class="p-name">' + esc(pm.name) + '</b><span class="m-handle" dir="ltr">@' + esc(pm.username) + '</span><span class="p-time">درخواست: ' + timeAgoFa(pm.requestedAt || pm.joinedAt) + '</span></div>' +
+          '<div class="p-actions">' +
+            '<button type="button" class="mini-btn btn-approve" data-act="approve" data-id="' + esc(pm.id) + '">✅ تأیید</button>' +
+            '<button type="button" class="mini-btn btn-reject" data-act="reject" data-id="' + esc(pm.id) + '">❌ رد</button>' +
+          '</div></div>';
+      }
+    }
+    $('#pendingList').innerHTML = pl;
+
+    var list = approvedMembers();
+    list.sort(function (a, b) { return (a.role === 'owner' ? 0 : 1) - (b.role === 'owner' ? 0 : 1); });
+    var mh = '';
+    for (var j = 0; j < list.length; j++) {
+      var m = list[j];
+      var isOwner = m.role === 'owner' || m.id === 'me';
+      var isSelf = m.id === state.sessionId;
+      mh += '<div class="admin-member-row" data-id="' + esc(m.id) + '">' +
+        '<div class="p-av small">' + avatarHtml(m, 32, m.name) + '</div>' +
+        '<div class="p-info"><b class="p-name">' + esc(m.name) + (isSelf ? ' (شما)' : '') + '</b><span class="m-handle" dir="ltr">@' + esc(m.username || '') + '</span></div>' +
+        '<div class="admin-actions">' +
+          '<button type="button" class="mini-btn btn-reset-pin" data-act="reset-pin" data-id="' + esc(m.id) + '">🔑 تغییر رمز</button>' +
+          (isOwner ? '<span class="m-tag owner">مدیر</span>' : '<button type="button" class="mini-btn btn-remove" data-act="remove" data-id="' + esc(m.id) + '">🚫 حذف از گروه</button>') +
+        '</div>' +
+        '<div class="remove-confirm" data-confirm-for="' + esc(m.id) + '" hidden>' +
+          '<span>«' + esc(m.name) + '» از گروه حذف بشه؟</span>' +
+          '<div class="confirm-btns">' +
+            '<button type="button" class="mini-btn btn-danger" data-act="remove-yes" data-id="' + esc(m.id) + '">بله، حذف کن</button>' +
+            '<button type="button" class="mini-btn btn-soft" data-act="remove-no" data-id="' + esc(m.id) + '">انصراف</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    $('#adminMembersList').innerHTML = mh;
+    $('#adminInviteLink').value = inviteLink();
+    $('#adminInviteCode').textContent = state.room.inviteCode;
+    $('#joinLockChk').checked = !!state.room.joinLocked;
+    $('#adminMsg').hidden = true;
+  }
+  function openAdminSheet() {
+    if (!isAdminSession()) { showToast('فقط ادمین گروه 🛡️'); return; }
+    closeOverlay('groupOverlay');
+    renderAdminSheet();
+    openOverlay('adminOverlay');
+  }
+  function approveMember(id) {
+    if (!isAdminSession()) return;
+    var m = memberById(id);
+    if (!m || m.status !== 'pending') return;
+    m.status = 'approved';
+    m.approvedAt = Date.now();
+    m.online = false;
+    saveState();
+    renderAdminSheet();
+    adminFlash('«' + m.name + '» (@' + m.username + ') تأیید شد ✅');
+    renderGroupSheet();
+    renderHeader();
+    renderFeed(false);
+  }
+  function rejectMember(id) {
+    if (!isAdminSession()) return;
+    var m = memberById(id);
+    if (!m || m.status !== 'pending') return;
+    m.status = 'rejected';
+    m.rejectedAt = Date.now();
+    saveState();
+    renderAdminSheet();
+    adminFlash('درخواست «' + m.name + '» (@' + m.username + ') رد شد');
+    renderGroupSheet();
+  }
+  function removeMember(id) {
+    if (!isAdminSession()) return;
+    var m = memberById(id);
+    if (!m || m.role === 'owner' || m.id === 'me') return;
+    if (m.status !== 'approved') return;
+    m.status = 'removed';
+    m.removedAt = Date.now();
+    saveState();
+    renderAdminSheet();
+    adminFlash('«' + m.name + '» (@' + m.username + ') از گروه حذف شد');
+    renderGroupSheet();
+    renderHeader();
+    renderFeed(false);
+  }
+  function onAdminClick(ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+    if (act === 'approve') return approveMember(id);
+    if (act === 'reject') return rejectMember(id);
+    if (act === 'reset-pin') return openResetPin(id);
+    if (act === 'remove') {
+      var conf = document.querySelector('.remove-confirm[data-confirm-for="' + id + '"]');
+      if (conf) {
+        conf.hidden = false;
+        var no = conf.querySelector('[data-act="remove-no"]');
+        if (no) { try { no.focus(); } catch (e) {} }
+      }
+      return;
+    }
+    if (act === 'remove-no') {
+      var c2 = document.querySelector('.remove-confirm[data-confirm-for="' + id + '"]');
+      if (c2) c2.hidden = true;
+      return;
+    }
+    if (act === 'remove-yes') return removeMember(id);
+  }
+  function openResetPin(id) {
+    if (!isAdminSession()) return;
+    var m = memberById(id);
+    if (!m) return;
+    resetPinTarget = id;
+    resetPinDone = false;
+    $('#resetPinTitle').textContent = 'تغییر رمز «' + m.name + '»';
+    $('#resetPinSub').innerHTML = 'رمز جدید ۴ تا ۶ رقمی برای <b dir="ltr">@' + esc(m.username || '') + '</b> بذار؛ فقط هش ذخیره می‌شه.';
+    $('#resetPinNew').value = '';
+    $('#resetPinConfirm').value = '';
+    $('#resetPinNew').disabled = false;
+    $('#resetPinConfirm').disabled = false;
+    $('#resetPinError').hidden = true;
+    $('#resetPinSuccess').hidden = true;
+    $('#btnResetPinSave').textContent = 'ذخیرهٔ رمز جدید';
+    openOverlay('resetPinOverlay');
+    setTimeout(function () { try { $('#resetPinNew').focus(); } catch (e) {} }, 60);
+  }
+  function setResetPinError(msg) {
+    var el = $('#resetPinError');
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function saveResetPin() {
+    if (resetPinDone) { closeOverlay('resetPinOverlay'); return; }
+    if (!isAdminSession() || !resetPinTarget) return;
+    var m = memberById(resetPinTarget);
+    if (!m) return;
+    var p1 = cleanPin($('#resetPinNew').value);
+    var p2 = cleanPin($('#resetPinConfirm').value);
+    if (!/^[0-9]{4,6}$/.test(p1)) return setResetPinError('رمز جدید باید ۴ تا ۶ رقم باشد');
+    if (p1 !== p2) return setResetPinError('رمز جدید و تکرارش یکی نیستند');
+    setResetPinError('');
+    var salt = randomSaltHex();
+    $('#resetPinNew').value = '';
+    $('#resetPinConfirm').value = '';
+    hashPin(p1, salt).then(function (h) {
+      if (!isAdminSession()) return;
+      m.pinSalt = salt;
+      m.pinHash = h;
+      m.failedPinAttempts = 0;
+      m.pinLockedUntil = null;
+      m.pinUpdatedAt = Date.now();
+      saveState();
+      $('#resetPinSuccess').textContent = 'رمز جدید برای «' + m.name + '» (@' + m.username + ') ذخیره شد ✅';
+      $('#resetPinSuccess').hidden = false;
+      $('#resetPinNew').disabled = true;
+      $('#resetPinConfirm').disabled = true;
+      $('#btnResetPinSave').textContent = 'بستن ✓';
+      resetPinDone = true;
+    });
+  }
+  function rotateInvite() {
+    if (!isAdminSession()) return;
+    var old = state.room.inviteCode, nw = old, guard = 0;
+    while (nw === old && guard < 20) { nw = makeInviteCode(); guard++; }
+    state.room.inviteCode = nw;
+    saveState();
+    renderAdminSheet();
+    adminFlash('لینک دعوت عوض شد؛ لینک قبلی دیگه کار نمی‌کنه 🔄');
+    renderGroupSheet();
+  }
+  function openDemoJoin() {
+    if (!isAdminSession()) return;
+    closeOverlay('adminOverlay');
+    closeOverlay('groupOverlay');
+    showGate('join', { preview: true, inviteValid: true });
+  }
+
+  /* ---------------- v2: notifications (Web Push readiness) ---------------- */
+  function notifySupported() { return ('Notification' in window); }
+  function isIOSDevice() {
+    var ua = navigator.userAgent || '';
+    return /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function isStandaloneMode() {
+    try { if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true; } catch (e) {}
+    return navigator.standalone === true;
+  }
+  function notifyGranted() { return notifySupported() && window.Notification.permission === 'granted'; }
+  function renderNotifyUI() {
+    var btn = $('#btnNotify');
+    if (!btn) return;
+    var on = !!state.notify && notifyGranted();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('on', on);
+    var pill = $('#notifyPill');
+    if (pill) { pill.textContent = on ? 'روشن' : 'خاموش'; pill.classList.toggle('on', on); }
+    var hint = $('#notifyHint');
+    if (!hint) return;
+    if (isIOSDevice() && !isStandaloneMode()) hint.textContent = 'روی آیفون، اول اپ را با Add to Home Screen اضافه کن تا اعلان‌ها حتی در حالت بسته برسند!';
+    else if (!notifySupported()) hint.textContent = 'این مرورگر از اعلان پشتیبانی نمی‌کنه.';
+    else if (on) hint.textContent = 'اعلان روشن است؛ برای پیام‌های جدید وقتی اپ بسته‌ست هم خبر می‌گیری.';
+    else hint.textContent = 'با روشن‌کردن، برای پیام‌های جدید وقتی اپ بسته‌ست هم اعلان می‌گیری.';
+  }
+  function showLocalTestNotification() {
+    var title = 'واکی تاکی فان تایم 📻';
+    var opts = { body: 'اعلان‌ها روشن شد! پیام‌های جدید همین‌جا نمایش داده می‌شن.', icon: './icon-192.png', badge: './icon-192.png', dir: 'rtl', lang: 'fa', tag: 'wt-test' };
+    try {
+      if (window.__wtNotification) { window.__wtNotification(title, opts); return true; }
+    } catch (e) {}
+    try { new Notification(title, opts); return true; } catch (e) { return false; }
+  }
+  function enableNotify() {
+    state.notify = true;
+    saveState();
+    renderNotifyUI();
+    var ok = showLocalTestNotification();
+    showToast(ok ? 'اعلان پیام جدید روشن شد 🔔' : 'اعلان روشن شد 🔔');
+  }
+  function onNotifyToggle() {
+    if (isIOSDevice() && !isStandaloneMode()) {
+      showToast('روی آیفون، اول اپ را با Add to Home Screen اضافه کن تا اعلان‌ها حتی در حالت بسته برسند!');
+      renderNotifyUI();
+      return;
+    }
+    if (!notifySupported()) {
+      showToast('این مرورگر از اعلان پشتیبانی نمی‌کنه');
+      renderNotifyUI();
+      return;
+    }
+    if (state.notify && notifyGranted()) {
+      state.notify = false;
+      saveState();
+      renderNotifyUI();
+      showToast('اعلان پیام جدید خاموش شد 🔕');
+      return;
+    }
+    if (window.Notification.permission === 'granted') { enableNotify(); return; }
+    if (window.Notification.permission === 'denied') {
+      showToast('اجازهٔ اعلان از تنظیمات مرورگر داده نشده 🙁');
+      renderNotifyUI();
+      return;
+    }
+    var settled = false;
+    function once(p) {
+      if (settled) return;
+      settled = true;
+      if (p === 'granted') enableNotify();
+      else { state.notify = false; saveState(); renderNotifyUI(); showToast('اجازهٔ اعلان داده نشد 🙁'); }
+    }
+    try {
+      var pr = window.Notification.requestPermission(once);
+      if (pr && pr.then) pr.then(once, function () { once('denied'); });
+    } catch (e) { once('denied'); }
+  }
+
+  /* ---------------- composer ---------------- */
+  function onFeedClick(ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+    if (act === 'react') { toggleReaction(id, t.getAttribute('data-emoji')); return; }
+    if (act === 'react-open') {
+      openReactFor = (openReactFor === id) ? null : id;
+      reactMoreOpen = false;
+      renderFeed(false);
+      if (openReactFor) {
+        var bar = document.querySelector('.msg[data-id="' + id + '"] .react-bar');
+        if (bar && bar.scrollIntoView) { try { bar.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+      }
+      return;
+    }
+    if (act === 'react-more') { reactMoreOpen = true; renderFeed(false); return; }
+    if (act === 'voice') { toggleVoice(id); return; }
+    if (act === 'lightbox') { openLightbox(id); return; }
+    if (act === 'test-sound') { RadioFX.ensure(); RadioFX.testSound(); showToast('گوش کن! 🔊 کیشششش…'); return; }
+    if (act === 'demo-reply') { demoReply(); return; }
+  }
+
+  function onSendText(ev) {
+    ev.preventDefault();
+    if (!isApprovedSession()) return;
+    var inp = $('#txtInput');
+    var text = (inp.value || '').trim();
+    if (!text) { inp.focus(); return; }
+    pushMessage({ type: 'text', text: text, expiresAt: null, createdAt: Date.now() });
+    inp.value = '';
+    hideEmojiPop();
+    inp.focus();
+  }
+  function toggleEmojiPop() {
+    var pop = $('#emojiPop');
+    if (pop.hidden) {
+      var html = '';
+      for (var i = 0; i < PICKER_EMOJIS.length; i++) {
+        html += '<button type="button" data-emoji="' + PICKER_EMOJIS[i] + '" aria-label="افزودن ' + PICKER_EMOJIS[i] + '">' + PICKER_EMOJIS[i] + '</button>';
+      }
+      pop.innerHTML = html;
+      pop.hidden = false;
+    } else hideEmojiPop();
+  }
+  function hideEmojiPop() { var p = $('#emojiPop'); if (p) p.hidden = true; }
+
+  function onPhotoPicked() {
+    var input = this;
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f) return;
+    handlePhotoFile(f);
+  }
+  function handlePhotoFile(file) {
+    if (!isApprovedSession()) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) { showToast('فقط عکس قبول می‌کنیم 📷'); return; }
+    showToast('داره فشرده می‌شه… ⏳');
+    compressPhotoFile(file).then(function (res) {
+      pushMessage({
+        type: 'image', mediaUrl: res.dataUrl, mime: res.mime,
+        origBytes: res.origBytes, newBytes: res.newBytes, width: res.width, height: res.height,
+        createdAt: Date.now(), expiresAt: Date.now() + PHOTO_TTL
+      });
+      showToast('عکس فشرده شد: ' + fmtSize(res.origBytes) + ' ← ' + fmtSize(res.newBytes) + ' ✅');
+    }).catch(function () {
+      showToast('این عکس باز نشد؛ یه عکس دیگه امتحان کن 📷');
+    });
+  }
+
+  /* ---------------- wiring ---------------- */
+  function bindAll() {
+    $('#btnGroup').addEventListener('click', openGroupSheet);
+    $('#btnMembers').addEventListener('click', openGroupSheet);
+    $('#btnProfile').addEventListener('click', openProfileSheet);
+    $('#btnMute').addEventListener('click', function () { setMuted(!state.muted); });
+    $('#dockMute').addEventListener('click', function () { setMuted(!state.muted); });
+
+    $('#feed').addEventListener('click', onFeedClick);
+
+    $('#textForm').addEventListener('submit', onSendText);
+    $('#btnEmoji').addEventListener('click', toggleEmojiPop);
+    $('#emojiPop').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-emoji]') : null;
+      if (!b) return;
+      var inp = $('#txtInput');
+      var em = b.getAttribute('data-emoji');
+      var start = (inp.selectionStart == null) ? inp.value.length : inp.selectionStart;
+      var end = (inp.selectionEnd == null) ? inp.value.length : inp.selectionEnd;
+      inp.value = inp.value.slice(0, start) + em + inp.value.slice(end);
+      try { inp.selectionStart = inp.selectionEnd = start + em.length; } catch (e) {}
+      inp.focus();
+    });
+    $('#dockPhoto').addEventListener('click', function () { $('#photoInput').click(); });
+    $('#photoInput').addEventListener('change', onPhotoPicked);
+    $('#avatarInput').addEventListener('change', onAvatarPicked);
+    $('#btnUploadAvatar').addEventListener('click', function () { $('#avatarInput').click(); });
+    $('#meName').addEventListener('input', onNameInput);
+    $('#avatarGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-avatar]') : null;
+      if (!b) return;
+      pickAvatar(b.getAttribute('data-avatar'));
+    });
+
+    var overlays = document.querySelectorAll('.overlay');
+    for (var i = 0; i < overlays.length; i++) {
+      (function (ov) {
+        ov.addEventListener('click', function (ev) { if (ev.target === ov) closeOverlay(ov.id); });
+      })(overlays[i]);
+    }
+    var closers = document.querySelectorAll('[data-close]');
+    for (var j = 0; j < closers.length; j++) {
+      (function (b) {
+        b.addEventListener('click', function () { closeOverlay(b.getAttribute('data-close')); });
+      })(closers[j]);
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        var open = document.querySelector('.overlay:not([hidden])');
+        if (open) closeOverlay(open.id);
+        hideEmojiPop();
+      }
+    });
+
+    $('#btnCopyInvite').addEventListener('click', function () { copyInvite($('#inviteLink'), this); });
+    $('#btnAdminCopyInvite').addEventListener('click', function () { copyInvite($('#adminInviteLink'), this); });
+    $('#pinChk').addEventListener('change', function () {
+      state.room.pinEnabled = !!this.checked;
+      $('#pinInput').disabled = !this.checked;
+      if (this.checked) {
+        try { $('#pinInput').focus(); } catch (e) {}
+        showToast('قفل گروه با PIN روشن شد 🔐');
+      } else {
+        state.room.pin = '';
+        $('#pinInput').value = '';
+        showToast('قفل PIN خاموش شد');
+      }
+      saveState();
+    });
+    $('#pinInput').addEventListener('input', function () {
+      this.value = cleanPin(this.value).slice(0, 4);
+      state.room.pin = this.value;
+      saveState();
+    });
+    $('#themeChk').addEventListener('change', function () {
+      state.theme = this.checked ? 'dark' : 'light';
+      applyTheme();
+      saveState();
+    });
+
+    /* ---- v2 bindings ---- */
+    $('#btnAdmin').addEventListener('click', openAdminSheet);
+    $('#btnBackAdmin').addEventListener('click', backToAdminDemo);
+    $('#adminOverlay').addEventListener('click', onAdminClick);
+    $('#btnRotateInvite').addEventListener('click', rotateInvite);
+    $('#joinLockChk').addEventListener('change', function () {
+      if (!isAdminSession()) { this.checked = !!state.room.joinLocked; return; }
+      state.room.joinLocked = !!this.checked;
+      saveState();
+      adminFlash(state.room.joinLocked ? 'عضویت جدید قفل شد 🔒' : 'عضویت جدید باز شد 🔓');
+      renderGroupSheet();
+    });
+    $('#btnDemoJoin').addEventListener('click', openDemoJoin);
+    $('#btnResetPinSave').addEventListener('click', saveResetPin);
+    $('#btnNotify').addEventListener('click', onNotifyToggle);
+    $('#btnLogout').addEventListener('click', logoutSession);
+
+    $('#joinForm').addEventListener('submit', onJoinSubmit);
+    $('#signinForm').addEventListener('submit', onSigninSubmit);
+    $('#joinAvatarGrid').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('[data-join-avatar]') : null;
+      if (!b) return;
+      joinDraft.avatarId = b.getAttribute('data-join-avatar');
+      joinDraft.avatarUrl = null;
+      renderJoinAvatar();
+      renderJoinPreview();
+    });
+    $('#btnJoinUpload').addEventListener('click', function () { $('#joinAvatarInput').click(); });
+    $('#joinAvatarInput').addEventListener('change', onJoinAvatarPicked);
+    $('#joinName').addEventListener('input', function () { renderJoinPreview(); });
+    $('#joinUsername').addEventListener('input', function () {
+      this.value = String(this.value || '').replace(/^@+/, '').toLowerCase().replace(/\s+/g, '').slice(0, 20);
+    });
+    var maskPin = function () {
+      var v = cleanPin(this.value);
+      if (this.value !== v) this.value = v;
+    };
+    $('#joinPin').addEventListener('input', maskPin);
+    $('#joinPinConfirm').addEventListener('input', maskPin);
+    $('#resetPinNew').addEventListener('input', maskPin);
+    $('#resetPinConfirm').addEventListener('input', maskPin);
+    $('#signinPin').addEventListener('input', maskPin);
+    $('#signinUsername').addEventListener('input', function () {
+      this.value = String(this.value || '').replace(/^@+/, '').toLowerCase().replace(/\s+/g, '').slice(0, 20);
+      var err = $('#signinError');
+      if (err && err.getAttribute('data-kind') !== 'lock') setGateError('signinError', '');
+      updateSigninCooldownUI();
+    });
+    $('#linkSignin').addEventListener('click', function () { showGate('signin', { inviteValid: gateState.inviteValid }); });
+    $('#linkJoin').addEventListener('click', function () {
+      if (gateState.inviteValid && !state.room.joinLocked) showGate('join', { preview: gateState.preview, inviteValid: true });
+      else showGate('notice', { ico: '📨', title: 'به لینک دعوت نیاز داری', text: 'برای عضویت جدید، لینک دعوت گروه رو از ادمین بگیر و باز کن.', preview: false, inviteValid: false });
+    });
+    $('#btnGateBack').addEventListener('click', enterApp);
+    $('#btnNoticeBack').addEventListener('click', enterApp);
+    $('#btnNoticeSignin').addEventListener('click', function () { showGate('signin', { inviteValid: gateState.inviteValid }); });
+    $('#btnPendingCheck').addEventListener('click', checkPendingStatus);
+    $('#btnPendingBackAdmin').addEventListener('click', backToAdminDemo);
+
+    bindPTT();
+  }
+
+  function registerSW() {
+    try {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    var reset = false;
+    try { reset = new URLSearchParams(location.search || '').get('reset') === '1'; } catch (e) {}
+    if (reset) {
+      try {
+        localStorage.removeItem(STORE_KEY);
+        for (var oi = 0; oi < OLD_STORE_KEYS.length; oi++) localStorage.removeItem(OLD_STORE_KEYS[oi]);
+      } catch (e) {}
+    }
+    var loaded = reset ? null : loadState();
+
+    function finish() {
+      if (!Array.isArray(state.members)) state.members = demoMemberSeeds();
+      if (!memberById('me')) state.members.unshift(demoMemberSeeds()[0]);
+      if (!state.room) state.room = defaultState().room;
+      if (typeof state.room.joinLocked !== 'boolean') state.room.joinLocked = false;
+      if (typeof state.notify !== 'boolean') state.notify = false;
+      if (typeof state.sessionId === 'undefined') state.sessionId = 'me';
+      if (typeof state.muted !== 'boolean') state.muted = false;
+      if (state.theme !== 'dark') state.theme = 'light';
+
+      cleanupExpired(true);
+      saveState();
+      applyTheme();
+      RadioFX.setMuted(!!state.muted);
+      renderHeader();
+      bindAll();
+      registerSW();
+      setInterval(function () {
+        updateExpiryBadges();
+        if (cleanupExpired(false)) { saveState(); renderFeed(false); }
+      }, 30000);
+
+      var inviteShown = evaluateInviteFromURL();
+      if (inviteShown) {
+        if (!isApprovedSession()) $('#feed').innerHTML = '';
+        return;
+      }
+      var m = currentMember();
+      if (!m) {
+        $('#feed').innerHTML = '';
+        showGate('signin', { inviteValid: false, preview: false });
+        return;
+      }
+      if (m.status === 'pending') {
+        showPendingScreen();
+        return;
+      }
+      if (m.status === 'approved') {
+        applySessionProfile(m);
+        renderHeader();
+        renderFeed(true);
+        renderGroupSheet();
+        return;
+      }
+      state.sessionId = null;
+      saveState();
+      $('#feed').innerHTML = '';
+      showGate('signin', { inviteValid: false, preview: false });
+    }
+
+    if (loaded) {
+      state = loaded;
+      state.me = Object.assign({ name: 'شما', avatarId: 'beanie', avatarUrl: null }, state.me || {});
+      state.room = Object.assign({
+        id: 'room-demo', roomType: 'group', name: 'واکی تاکی فان تایم', inviteCode: 'K7M2QX',
+        pinEnabled: false, pin: '', joinLocked: false, settings: {}
+      }, state.room || {});
+      if (typeof state.sessionId === 'undefined') state.sessionId = 'me';
+      finish();
+    } else {
+      state = defaultState();
+      var qInv = '';
+      try { qInv = new URLSearchParams(location.search || '').get('invite') || ''; } catch (e) {}
+      if (qInv) state.sessionId = null; /* visitor opening an invite link starts as guest */
+      renderFeedLoading();
+      seedDemo(state).catch(function () { state.messages = state.messages || []; }).then(function () {
+        saveState();
+        finish();
+      });
+    }
+  }
+
+  window.WalkieApp = {
+    version: APP_VERSION,
+    getState: function () { return state; },
+    saveState: saveState,
+    cleanupExpired: function () { var r = cleanupExpired(false); if (r) { saveState(); renderFeed(false); } return r; },
+    refresh: function () { renderHeader(); renderFeed(false); renderGroupSheet(); },
+    _sha256Fallback: sha256Fallback
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
