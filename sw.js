@@ -1,5 +1,5 @@
 /* واکی تاکی فان تایم — Service Worker آفلاین‌اول (بدون هیچ CDN خارجی) */
-const CACHE_NAME = 'funtime-walkie-v2';
+const CACHE_NAME = 'funtime-walkie-v3';
 const APP_SHELL = [
   './',
   './index.html',
